@@ -1,0 +1,1630 @@
+{
+  "generatedAt": "2026-05-01T11:46:06.327Z",
+  "filesScanned": 165,
+  "approvedPalette": {
+    "teal": "#295B61",
+    "teal-2": "#2A7C82",
+    "gold": "#C9A96A",
+    "gold-soft": "#E1CFA6",
+    "ivory": "#FAF8F3",
+    "sand": "#F4EFE7",
+    "charcoal": "#2E2E2E",
+    "charcoal-soft": "#6B6B6B"
+  },
+  "allowlist": [
+    "#000000",
+    "#ffffff",
+    "#1f1f1f",
+    "#cccccc"
+  ],
+  "counts": {
+    "total": 178,
+    "approved": 49,
+    "allowlisted": 31,
+    "mismatch": 98
+  },
+  "findings": [
+    {
+      "file": "src/__tests__/cta-band-guardrail.test.ts",
+      "line": 19,
+      "col": 29,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "*      `bg-blue-500`, `bg-[#ffffff]`) are forbidden — every CTA must",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 22,
+      "col": 10,
+      "raw": "#295B61",
+      "normalized": "#295b61",
+      "snippet": "teal: \"#295B61\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 23,
+      "col": 10,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "gold: \"#C9A96A\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 24,
+      "col": 14,
+      "raw": "#E1CFA6",
+      "normalized": "#e1cfa6",
+      "snippet": "goldSoft: \"#E1CFA6\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 25,
+      "col": 11,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "ivory: \"#FAF8F3\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 26,
+      "col": 10,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "sand: \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 27,
+      "col": 14,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "charcoal: \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 28,
+      "col": 18,
+      "raw": "#555555",
+      "normalized": "#555555",
+      "snippet": "charcoalSoft: \"#555555\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 29,
+      "col": 18,
+      "raw": "#1F1F1F",
+      "normalized": "#1f1f1f",
+      "snippet": "charcoalDeep: \"#1F1F1F\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/__tests__/homepage-contrast.test.ts",
+      "line": 98,
+      "col": 12,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "// Gold (#C9A96A) must NEVER be used as text on ivory/sand: it's",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 323,
+      "col": 106,
+      "raw": "#0b0b0c",
+      "normalized": "#0b0b0c",
+      "snippet": "body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 24px 32px; background: #0b0b0c; color: #e8e6df; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 323,
+      "col": 122,
+      "raw": "#e8e6df",
+      "normalized": "#e8e6df",
+      "snippet": "body { font: 14px/1.5 -apple-system, system-ui, sans-serif; margin: 0; padding: 24px 32px; background: #0b0b0c; color: #e8e6df; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 325,
+      "col": 18,
+      "raw": "#8a8a8a",
+      "normalized": "#8a8a8a",
+      "snippet": ".meta { color: #8a8a8a; margin-bottom: 24px; font-size: 12px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 327,
+      "col": 58,
+      "raw": "#2a2a2a",
+      "normalized": "#2a2a2a",
+      "snippet": "section h2 { font-size: 16px; border-bottom: 1px solid #2a2a2a; padding-bottom: 6px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 328,
+      "col": 24,
+      "raw": "#c4a25a",
+      "normalized": "#c4a25a",
+      "snippet": ".count { background: #c4a25a; color: #1a1a1a; border-radius: 999px; padding: 1px 8px; font-size: 11px; margin-left: 6px; vertical-align: middle; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 328,
+      "col": 40,
+      "raw": "#1a1a1a",
+      "normalized": "#1a1a1a",
+      "snippet": ".count { background: #c4a25a; color: #1a1a1a; border-radius: 999px; padding: 1px 8px; font-size: 11px; margin-left: 6px; vertical-align: middle; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 329,
+      "col": 25,
+      "raw": "#131315",
+      "normalized": "#131315",
+      "snippet": "article { background: #131315; border: 1px solid #25252a; border-radius: 8px; padding: 12px 14px; margin: 10px 0; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 329,
+      "col": 52,
+      "raw": "#25252a",
+      "normalized": "#25252a",
+      "snippet": "article { background: #131315; border: 1px solid #25252a; border-radius: 8px; padding: 12px 14px; margin: 10px 0; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 330,
+      "col": 64,
+      "raw": "#c4a25a",
+      "normalized": "#c4a25a",
+      "snippet": "article header h3 { font-size: 13px; margin: 0 0 4px; color: #c4a25a; font-weight: 600; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 331,
+      "col": 33,
+      "raw": "#8a8a8a",
+      "normalized": "#8a8a8a",
+      "snippet": ".bp { font-size: 11px; color: #8a8a8a; margin-bottom: 8px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 332,
+      "col": 26,
+      "raw": "#1f1f24",
+      "normalized": "#1f1f24",
+      "snippet": ".bp code { background: #1f1f24; padding: 1px 6px; border-radius: 4px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 333,
+      "col": 36,
+      "raw": "#8a8a8a",
+      "normalized": "#8a8a8a",
+      "snippet": ".trace { font-size: 11px; color: #8a8a8a; margin-bottom: 8px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 334,
+      "col": 29,
+      "raw": "#1f1f24",
+      "normalized": "#1f1f24",
+      "snippet": ".trace code { background: #1f1f24; padding: 1px 6px; border-radius: 4px; color: #c4a25a; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 334,
+      "col": 83,
+      "raw": "#c4a25a",
+      "normalized": "#c4a25a",
+      "snippet": ".trace code { background: #1f1f24; padding: 1px 6px; border-radius: 4px; color: #c4a25a; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 336,
+      "col": 30,
+      "raw": "#08080a",
+      "normalized": "#08080a",
+      "snippet": ".prev, .next { background: #08080a; border-radius: 6px; padding: 10px 12px; font: 12px/1.55 ui-monospace, monospace; word-break: break-all; white-space: pre-wra",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 337,
+      "col": 34,
+      "raw": "#6b2b2b",
+      "normalized": "#6b2b2b",
+      "snippet": ".prev { border-left: 3px solid #6b2b2b; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 338,
+      "col": 34,
+      "raw": "#2b6b3a",
+      "normalized": "#2b6b3a",
+      "snippet": ".next { border-left: 3px solid #2b6b3a; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 339,
+      "col": 18,
+      "raw": "#6b6b6b",
+      "normalized": "#6b6b6b",
+      "snippet": ".same { color: #6b6b6b; }",
+      "status": "approved"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 340,
+      "col": 23,
+      "raw": "#3a1414",
+      "normalized": "#3a1414",
+      "snippet": ".del  { background: #3a1414; color: #ff8a8a; padding: 0 2px; border-radius: 3px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 340,
+      "col": 39,
+      "raw": "#ff8a8a",
+      "normalized": "#ff8a8a",
+      "snippet": ".del  { background: #3a1414; color: #ff8a8a; padding: 0 2px; border-radius: 3px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 341,
+      "col": 23,
+      "raw": "#143a1f",
+      "normalized": "#143a1f",
+      "snippet": ".add  { background: #143a1f; color: #8aff9c; padding: 0 2px; border-radius: 3px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 341,
+      "col": 39,
+      "raw": "#8aff9c",
+      "normalized": "#8aff9c",
+      "snippet": ".add  { background: #143a1f; color: #8aff9c; padding: 0 2px; border-radius: 3px; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/__tests__/typography-regression.test.ts",
+      "line": 342,
+      "col": 19,
+      "raw": "#8a8a8a",
+      "normalized": "#8a8a8a",
+      "snippet": ".empty { color: #8a8a8a; padding: 20px; text-align: center; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 159,
+      "col": 14,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "\"color:#9ca3af\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 166,
+      "col": 54,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "console.debug(\"%c[hero-copy] no changes\", \"color:#9ca3af\", `version=${after.version}`);",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 173,
+      "col": 12,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "\"color:#f59e0b;font-weight:bold\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 471,
+      "col": 66,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "console.info(\"%c[hero-copy] baseline cleared via UI\", \"color:#9ca3af\");",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 482,
+      "col": 19,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "ok ? \"color:#10b981\" : \"color:#ef4444\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 482,
+      "col": 37,
+      "raw": "#ef4444",
+      "normalized": "#ef4444",
+      "snippet": "ok ? \"color:#10b981\" : \"color:#ef4444\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 512,
+      "col": 63,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "console.info(\"%c[hero-copy] baseline updated\", \"color:#10b981\", `version=${snap.version}`);",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 525,
+      "col": 63,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "console.info(\"%c[hero-copy] baseline cleared\", \"color:#9ca3af\");",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 574,
+      "col": 31,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "outline: 2px dashed #f59e0b !important;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 580,
+      "col": 63,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "[data-hero-diff-highlight=\"added\"]   { outline-color: #10b981 !important; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 581,
+      "col": 63,
+      "raw": "#ef4444",
+      "normalized": "#ef4444",
+      "snippet": "[data-hero-diff-highlight=\"removed\"] { outline-color: #ef4444 !important; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 582,
+      "col": 63,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "[data-hero-diff-highlight=\"changed\"] { outline-color: #f59e0b !important; }",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 650,
+      "col": 14,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "\"color:#f59e0b\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 695,
+      "col": 57,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "console.info(\"%c[hero-copy] route boundary\", \"color:#9ca3af\", {",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 724,
+      "col": 18,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "\"color:#9ca3af\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 740,
+      "col": 20,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "\"color:#10b981\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 752,
+      "col": 83,
+      "raw": "#ef4444",
+      "normalized": "#ef4444",
+      "snippet": "console.warn(\"%c[hero-copy] post-boundary diff refresh: failed\", \"color:#ef4444\", {",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 760,
+      "col": 80,
+      "raw": "#9ca3af",
+      "normalized": "#9ca3af",
+      "snippet": "console.info(\"%c[hero-copy] post-boundary diff refresh: skipped\", \"color:#9ca3af\", {",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 915,
+      "col": 23,
+      "raw": "#0f0f0f",
+      "normalized": "#0f0f0f",
+      "snippet": "background: #0f0f0f !important;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 916,
+      "col": 18,
+      "raw": "#fafafa",
+      "normalized": "#fafafa",
+      "snippet": "color: #fafafa !important;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 940,
+      "col": 21,
+      "raw": "#fafafa",
+      "normalized": "#fafafa",
+      "snippet": "color: \"#fafafa\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 970,
+      "col": 25,
+      "raw": "#fafafa",
+      "normalized": "#fafafa",
+      "snippet": "color: \"#fafafa\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1013,
+      "col": 69,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "background: lastAction.action === \"accepted\" ? \"#10b981\" : \"#dc2626\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1013,
+      "col": 81,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "background: lastAction.action === \"accepted\" ? \"#10b981\" : \"#dc2626\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1014,
+      "col": 29,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "color: \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1044,
+      "col": 30,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "background: \"#dc2626\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1045,
+      "col": 25,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "color: \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1065,
+      "col": 25,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "color: \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1089,
+      "col": 26,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "\"color:#10b981\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1097,
+      "col": 25,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "color: \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1114,
+      "col": 24,
+      "raw": "#10b981",
+      "normalized": "#10b981",
+      "snippet": "? \"#10b981\"",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1116,
+      "col": 26,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "? \"#dc2626\"",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1118,
+      "col": 25,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "color: \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/components/HeroCopyDiff.tsx",
+      "line": 1172,
+      "col": 14,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "\"color:#f59e0b\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 20,
+      "col": 12,
+      "raw": "#0c5b66",
+      "normalized": "#0c5b66",
+      "snippet": "lisbon: \"#0c5b66\",   // teal",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 21,
+      "col": 11,
+      "raw": "#b3893f",
+      "normalized": "#b3893f",
+      "snippet": "porto: \"#b3893f\",    // gold",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 22,
+      "col": 14,
+      "raw": "#7a4d3a",
+      "normalized": "#7a4d3a",
+      "snippet": "alentejo: \"#7a4d3a\", // earth",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 23,
+      "col": 13,
+      "raw": "#2c7da0",
+      "normalized": "#2c7da0",
+      "snippet": "algarve: \"#2c7da0\",  // ocean",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 48,
+      "col": 24,
+      "raw": "#f5efdf",
+      "normalized": "#f5efdf",
+      "snippet": "border:2px solid #f5efdf;box-shadow:0 2px 6px rgba(0,0,0,0.3);",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 50,
+      "col": 50,
+      "raw": "#f5efdf",
+      "normalized": "#f5efdf",
+      "snippet": "<span style=\"transform:rotate(45deg);color:#f5efdf;font-weight:700;font-size:11px;font-family:ui-sans-serif,system-ui;\">${inner}</span>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 184,
+      "col": 29,
+      "raw": "#0c5b66",
+      "normalized": "#0c5b66",
+      "snippet": "return makeDivIcon(\"#0c5b66\", n);",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 192,
+      "col": 60,
+      "raw": "#555",
+      "normalized": "#555555",
+      "snippet": "? `<div style=\"margin-top:6px;font-size:11px;color:#555;\">",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 199,
+      "col": 60,
+      "raw": "#888",
+      "normalized": "#888888",
+      "snippet": ": `<div style=\"margin-top:6px;font-size:11px;color:#888;font-style:italic;\">No imported tours yet</div>`;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/RealLeafletMap.tsx",
+      "line": 202,
+      "col": 45,
+      "raw": "#1a1a1a",
+      "normalized": "#1a1a1a",
+      "snippet": "<div style=\"font-weight:700;color:#1a1a1a;\">${escapeHtml(m.label)}</div>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAudit.tsx",
+      "line": 212,
+      "col": 18,
+      "raw": "#16a34a",
+      "normalized": "#16a34a",
+      "snippet": "\"color:#16a34a;font-weight:600\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAudit.tsx",
+      "line": 223,
+      "col": 20,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "\"color:#dc2626;font-weight:600\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAudit.tsx",
+      "line": 242,
+      "col": 20,
+      "raw": "#6b7280",
+      "normalized": "#6b7280",
+      "snippet": "\"color:#6b7280;font-weight:600\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 228,
+      "col": 48,
+      "raw": "#16a34a",
+      "normalized": "#16a34a",
+      "snippet": "background: summary.count === 0 ? \"#16a34a\" : \"#dc2626\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 228,
+      "col": 60,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "background: summary.count === 0 ? \"#16a34a\" : \"#dc2626\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 253,
+      "col": 26,
+      "raw": "#0f172a",
+      "normalized": "#0f172a",
+      "snippet": "background: \"#0f172a\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 254,
+      "col": 21,
+      "raw": "#f8fafc",
+      "normalized": "#f8fafc",
+      "snippet": "color: \"#f8fafc\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 267,
+      "col": 28,
+      "raw": "#111827",
+      "normalized": "#111827",
+      "snippet": "background: \"#111827\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 299,
+      "col": 50,
+      "raw": "#86efac",
+      "normalized": "#86efac",
+      "snippet": "<div style={{ padding: 12, color: \"#86efac\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 310,
+      "col": 76,
+      "raw": "#dc2626",
+      "normalized": "#dc2626",
+      "snippet": "borderLeft: `3px solid ${f.ratio < f.required - 1.5 ? \"#dc2626\" : \"#f59e0b\"}`,",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 310,
+      "col": 88,
+      "raw": "#f59e0b",
+      "normalized": "#f59e0b",
+      "snippet": "borderLeft: `3px solid ${f.ratio < f.required - 1.5 ? \"#dc2626\" : \"#f59e0b\"}`,",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 318,
+      "col": 61,
+      "raw": "#fca5a5",
+      "normalized": "#fca5a5",
+      "snippet": "<span style={{ fontWeight: 700, color: \"#fca5a5\", whiteSpace: \"nowrap\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 330,
+      "col": 56,
+      "raw": "#fde68a",
+      "normalized": "#fde68a",
+      "snippet": "{f.large && <span style={{ color: \"#fde68a\" }}>large</span>}",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 332,
+      "col": 55,
+      "raw": "#a7f3d0",
+      "normalized": "#a7f3d0",
+      "snippet": "<div style={{ marginTop: 4, color: \"#a7f3d0\" }}>→ {f.fix}</div>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/ContrastAuditPanel.tsx",
+      "line": 345,
+      "col": 11,
+      "raw": "#f8fafc",
+      "normalized": "#f8fafc",
+      "snippet": "color: \"#f8fafc\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/MotionQaPanel.tsx",
+      "line": 167,
+      "col": 45,
+      "raw": "#ff8a8a",
+      "normalized": "#ff8a8a",
+      "snippet": "<span style={{ color: ok === false ? \"#ff8a8a\" : ok === true ? \"#a6e3a1\" : \"var(--ivory)\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/MotionQaPanel.tsx",
+      "line": 167,
+      "col": 71,
+      "raw": "#a6e3a1",
+      "normalized": "#a6e3a1",
+      "snippet": "<span style={{ color: ok === false ? \"#ff8a8a\" : ok === true ? \"#a6e3a1\" : \"var(--ivory)\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/MotionQaPanel.tsx",
+      "line": 236,
+      "col": 69,
+      "raw": "#a6e3a1",
+      "normalized": "#a6e3a1",
+      "snippet": "<span style={{ color: first.realisticallyVisible ? \"#a6e3a1\" : \"#ffcf8a\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/MotionQaPanel.tsx",
+      "line": 236,
+      "col": 81,
+      "raw": "#ffcf8a",
+      "normalized": "#ffcf8a",
+      "snippet": "<span style={{ color: first.realisticallyVisible ? \"#a6e3a1\" : \"#ffcf8a\" }}>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/components/dev/MotionQaPanel.tsx",
+      "line": 241,
+      "col": 40,
+      "raw": "#ff8a8a",
+      "normalized": "#ff8a8a",
+      "snippet": "<span style={{ color: \"#ff8a8a\" }}>pending</span>",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/lib/brand-tokens.test.ts",
+      "line": 49,
+      "col": 30,
+      "raw": "#c9a96a",
+      "normalized": "#c9a96a",
+      "snippet": "// case-sensitively so #c9a96a vs #C9A96A is treated as drift.",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.test.ts",
+      "line": 49,
+      "col": 41,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "// case-sensitively so #c9a96a vs #C9A96A is treated as drift.",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.test.ts",
+      "line": 155,
+      "col": 30,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "// a whole hex literal (so #C9A96A matches but a longer #C9A96A12",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 26,
+      "col": 10,
+      "raw": "#295B61",
+      "normalized": "#295b61",
+      "snippet": "teal: \"#295B61\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 27,
+      "col": 14,
+      "raw": "#2A7C82",
+      "normalized": "#2a7c82",
+      "snippet": "\"teal-2\": \"#2A7C82\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 28,
+      "col": 10,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "gold: \"#C9A96A\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 29,
+      "col": 17,
+      "raw": "#E1CFA6",
+      "normalized": "#e1cfa6",
+      "snippet": "\"gold-soft\": \"#E1CFA6\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 30,
+      "col": 11,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "ivory: \"#FAF8F3\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 31,
+      "col": 10,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "sand: \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 32,
+      "col": 14,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "charcoal: \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 33,
+      "col": 20,
+      "raw": "#5A5A5A",
+      "normalized": "#5a5a5a",
+      "snippet": "// Deepened from #5A5A5A → #555555 (see styles.css note) so secondary",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 33,
+      "col": 30,
+      "raw": "#555555",
+      "normalized": "#555555",
+      "snippet": "// Deepened from #5A5A5A → #555555 (see styles.css note) so secondary",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 35,
+      "col": 21,
+      "raw": "#555555",
+      "normalized": "#555555",
+      "snippet": "\"charcoal-soft\": \"#555555\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/lib/brand-tokens.ts",
+      "line": 36,
+      "col": 21,
+      "raw": "#1F1F1F",
+      "normalized": "#1f1f1f",
+      "snippet": "\"charcoal-deep\": \"#1F1F1F\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 62,
+      "col": 10,
+      "raw": "#295B61",
+      "normalized": "#295b61",
+      "snippet": "teal: \"#295B61\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 63,
+      "col": 14,
+      "raw": "#2A7C82",
+      "normalized": "#2a7c82",
+      "snippet": "\"teal-2\": \"#2A7C82\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 64,
+      "col": 10,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "gold: \"#C9A96A\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 65,
+      "col": 17,
+      "raw": "#E1CFA6",
+      "normalized": "#e1cfa6",
+      "snippet": "\"gold-soft\": \"#E1CFA6\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 66,
+      "col": 11,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "ivory: \"#FAF8F3\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 67,
+      "col": 10,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "sand: \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 68,
+      "col": 14,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "charcoal: \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 69,
+      "col": 21,
+      "raw": "#6B6B6B",
+      "normalized": "#6b6b6b",
+      "snippet": "\"charcoal-soft\": \"#6B6B6B\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 79,
+      "col": 6,
+      "raw": "#000",
+      "normalized": "#000000",
+      "snippet": "\"#000\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 80,
+      "col": 6,
+      "raw": "#000000",
+      "normalized": "#000000",
+      "snippet": "\"#000000\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 81,
+      "col": 6,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "\"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 82,
+      "col": 6,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "\"#ffffff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 83,
+      "col": 6,
+      "raw": "#1f1f1f",
+      "normalized": "#1f1f1f",
+      "snippet": "\"#1f1f1f\", // dark-mode card surface",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/brand-qa.tsx",
+      "line": 84,
+      "col": 6,
+      "raw": "#ccc",
+      "normalized": "#cccccc",
+      "snippet": "\"#ccc\", // recharts internal selectors only",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/routes/e2e.postmessage-probe.tsx",
+      "line": 131,
+      "col": 69,
+      "raw": "#a3271f",
+      "normalized": "#a3271f",
+      "snippet": "pass === null ? \"var(--teal)\" : pass ? \"var(--teal)\" : \"#a3271f\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/routes/e2e.postmessage-probe.tsx",
+      "line": 178,
+      "col": 52,
+      "raw": "#a3271f",
+      "normalized": "#a3271f",
+      "snippet": "color: r.ok ? \"var(--teal)\" : \"#a3271f\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/routes/index.tsx",
+      "line": 774,
+      "col": 108,
+      "raw": "#EAE2D6",
+      "normalized": "#eae2d6",
+      "snippet": "className=\"reveal-stagger relative flex items-start gap-3.5 rounded-[6px] border border-[#EAE2D6] bg-[color:var(--ivory)] px-4 py-3.5 md:px-5 md:py-4 transition",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/routes/index.tsx",
+      "line": 928,
+      "col": 114,
+      "raw": "#EAE2D6",
+      "normalized": "#eae2d6",
+      "snippet": "className=\"reveal-stagger he-card-lift group relative flex flex-col rounded-[6px] border border-[#EAE2D6] bg-[color:var(--ivory)] p-5 md:p-7 shadow-[0_1px_2px_r",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 64,
+      "col": 11,
+      "raw": "#295B61",
+      "normalized": "#295b61",
+      "snippet": "--teal: #295B61;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 65,
+      "col": 13,
+      "raw": "#2A7C82",
+      "normalized": "#2a7c82",
+      "snippet": "--teal-2: #2A7C82;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 66,
+      "col": 11,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "--gold: #C9A96A;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 67,
+      "col": 16,
+      "raw": "#E1CFA6",
+      "normalized": "#e1cfa6",
+      "snippet": "--gold-soft: #E1CFA6;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 72,
+      "col": 16,
+      "raw": "#D8BE82",
+      "normalized": "#d8be82",
+      "snippet": "--gold-warm: #D8BE82;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 73,
+      "col": 16,
+      "raw": "#B89452",
+      "normalized": "#b89452",
+      "snippet": "--gold-deep: #B89452;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 74,
+      "col": 12,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "--ivory: #FAF8F3;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 75,
+      "col": 11,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "--sand: #F4EFE7;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 76,
+      "col": 15,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "--charcoal: #2E2E2E;",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 77,
+      "col": 27,
+      "raw": "#5A5A5A",
+      "normalized": "#5a5a5a",
+      "snippet": "/* Secondary text — was #5A5A5A, deepened to #555555 so secondary copy on",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 77,
+      "col": 48,
+      "raw": "#555555",
+      "normalized": "#555555",
+      "snippet": "/* Secondary text — was #5A5A5A, deepened to #555555 so secondary copy on",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 79,
+      "col": 20,
+      "raw": "#555555",
+      "normalized": "#555555",
+      "snippet": "--charcoal-soft: #555555;",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 80,
+      "col": 20,
+      "raw": "#1F1F1F",
+      "normalized": "#1f1f1f",
+      "snippet": "--charcoal-deep: #1F1F1F;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 152,
+      "col": 11,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "--card: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 154,
+      "col": 14,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "--popover: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 165,
+      "col": 29,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "--destructive-foreground: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 287,
+      "col": 11,
+      "raw": "#1f1f1f",
+      "normalized": "#1f1f1f",
+      "snippet": "--card: #1f1f1f;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 339,
+      "col": 66,
+      "raw": "#555",
+      "normalized": "#555555",
+      "snippet": "reset weight via the cascade. The deepened --charcoal-soft (#555)",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 562,
+      "col": 33,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "/* Warmer rim — was --gold (#C9A96A) which sometimes reads grey-on-ivory.",
+      "status": "approved"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 563,
+      "col": 21,
+      "raw": "#B89452",
+      "normalized": "#b89452",
+      "snippet": "--gold-deep (#B89452) keeps the rule visible without going yellow. */",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 889,
+      "col": 12,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "color: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 1076,
+      "col": 12,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "color: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 1329,
+      "col": 12,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "color: #ffffff;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 2180,
+      "col": 23,
+      "raw": "#000",
+      "normalized": "#000000",
+      "snippet": "background-color: #000;",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 2511,
+      "col": 41,
+      "raw": "#000",
+      "normalized": "#000000",
+      "snippet": "-webkit-mask-image: linear-gradient(#000, #000);",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 2511,
+      "col": 47,
+      "raw": "#000",
+      "normalized": "#000000",
+      "snippet": "-webkit-mask-image: linear-gradient(#000, #000);",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/styles.css",
+      "line": 2970,
+      "col": 7,
+      "raw": "#555",
+      "normalized": "#555555",
+      "snippet": "(#555) which clears 7:1 on ivory and never reads washed out.",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 290,
+      "col": 17,
+      "raw": "#000",
+      "normalized": "#000000",
+      "snippet": "\"black\": \"#000\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 291,
+      "col": 17,
+      "raw": "#fff",
+      "normalized": "#ffffff",
+      "snippet": "\"white\": \"#fff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 293,
+      "col": 22,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"foreground\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 294,
+      "col": 16,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "\"card\": \"#ffffff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 295,
+      "col": 27,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"card-foreground\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 296,
+      "col": 19,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "\"popover\": \"#ffffff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 297,
+      "col": 30,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"popover-foreground\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 299,
+      "col": 30,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "\"primary-foreground\": \"#FAF8F3\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 300,
+      "col": 21,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "\"secondary\": \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 301,
+      "col": 32,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"secondary-foreground\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 302,
+      "col": 17,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "\"muted\": \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 304,
+      "col": 18,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "\"accent\": \"#C9A96A\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 305,
+      "col": 29,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"accent-foreground\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 307,
+      "col": 34,
+      "raw": "#ffffff",
+      "normalized": "#ffffff",
+      "snippet": "\"destructive-foreground\": \"#ffffff\",",
+      "status": "allowlisted"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 311,
+      "col": 16,
+      "raw": "#C9A96A",
+      "normalized": "#c9a96a",
+      "snippet": "\"gold\": \"#C9A96A\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 312,
+      "col": 21,
+      "raw": "#E1CFA6",
+      "normalized": "#e1cfa6",
+      "snippet": "\"gold-soft\": \"#E1CFA6\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 314,
+      "col": 21,
+      "raw": "#B89452",
+      "normalized": "#b89452",
+      "snippet": "\"gold-deep\": \"#B89452\",",
+      "status": "mismatch"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 316,
+      "col": 18,
+      "raw": "#2A7C82",
+      "normalized": "#2a7c82",
+      "snippet": "\"teal-2\": \"#2A7C82\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 317,
+      "col": 17,
+      "raw": "#FAF8F3",
+      "normalized": "#faf8f3",
+      "snippet": "\"ivory\": \"#FAF8F3\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 318,
+      "col": 16,
+      "raw": "#F4EFE7",
+      "normalized": "#f4efe7",
+      "snippet": "\"sand\": \"#F4EFE7\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 319,
+      "col": 20,
+      "raw": "#2E2E2E",
+      "normalized": "#2e2e2e",
+      "snippet": "\"charcoal\": \"#2E2E2E\",",
+      "status": "approved"
+    },
+    {
+      "file": "src/tailwind.config.lov.json",
+      "line": 321,
+      "col": 25,
+      "raw": "#1F1F1F",
+      "normalized": "#1f1f1f",
+      "snippet": "\"charcoal-deep\": \"#1F1F1F\"",
+      "status": "allowlisted"
+    }
+  ]
+}

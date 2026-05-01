@@ -1,0 +1,862 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.5"
+  }
+  public: {
+    Tables: {
+      ai_usage_logs: {
+        Row: {
+          config_hash: string | null
+          created_at: string
+          error_code: string | null
+          error_message: string | null
+          feature: string
+          id: string
+          latency_ms: number | null
+          metadata: Json
+          model: string | null
+          provider: string
+          status: string
+        }
+        Insert: {
+          config_hash?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_message?: string | null
+          feature: string
+          id?: string
+          latency_ms?: number | null
+          metadata?: Json
+          model?: string | null
+          provider: string
+          status: string
+        }
+        Update: {
+          config_hash?: string | null
+          created_at?: string
+          error_code?: string | null
+          error_message?: string | null
+          feature?: string
+          id?: string
+          latency_ms?: number | null
+          metadata?: Json
+          model?: string | null
+          provider?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      bookings: {
+        Row: {
+          amount_total: number
+          booking_type: Database["public"]["Enums"]["booking_type"]
+          created_at: string
+          currency: string
+          customer_email: string
+          customer_name: string | null
+          customer_phone: string | null
+          guests: number
+          id: string
+          metadata: Json
+          notes: string | null
+          preferred_date: string | null
+          source_journey_id: string | null
+          source_tour_id: string | null
+          status: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id: string | null
+          stripe_session_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_total: number
+          booking_type: Database["public"]["Enums"]["booking_type"]
+          created_at?: string
+          currency?: string
+          customer_email: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          guests?: number
+          id?: string
+          metadata?: Json
+          notes?: string | null
+          preferred_date?: string | null
+          source_journey_id?: string | null
+          source_tour_id?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_total?: number
+          booking_type?: Database["public"]["Enums"]["booking_type"]
+          created_at?: string
+          currency?: string
+          customer_email?: string
+          customer_name?: string | null
+          customer_phone?: string | null
+          guests?: number
+          id?: string
+          metadata?: Json
+          notes?: string | null
+          preferred_date?: string | null
+          source_journey_id?: string | null
+          source_tour_id?: string | null
+          status?: Database["public"]["Enums"]["booking_status"]
+          stripe_payment_intent_id?: string | null
+          stripe_session_id?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      builder_compatibility_rules: {
+        Row: {
+          cooccurrence_count: number
+          created_at: string
+          id: string
+          stop_a: string
+          stop_b: string
+        }
+        Insert: {
+          cooccurrence_count?: number
+          created_at?: string
+          id?: string
+          stop_a: string
+          stop_b: string
+        }
+        Update: {
+          cooccurrence_count?: number
+          created_at?: string
+          id?: string
+          stop_a?: string
+          stop_b?: string
+        }
+        Relationships: []
+      }
+      builder_experience_types: {
+        Row: {
+          blurb: string | null
+          created_at: string
+          default_mood: string
+          default_pace: string
+          id: string
+          key: string
+          label: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          blurb?: string | null
+          created_at?: string
+          default_mood?: string
+          default_pace?: string
+          id?: string
+          key: string
+          label: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          blurb?: string | null
+          created_at?: string
+          default_mood?: string
+          default_pace?: string
+          id?: string
+          key?: string
+          label?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      builder_reference_uploads: {
+        Row: {
+          analyzed_at: string | null
+          created_at: string
+          expires_at: string
+          file_name: string
+          file_path: string
+          file_size_bytes: number
+          file_url: string
+          id: string
+          mime_type: string
+          session_id: string
+          tone_keywords: string[]
+          tone_summary: string | null
+        }
+        Insert: {
+          analyzed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          file_name: string
+          file_path: string
+          file_size_bytes: number
+          file_url: string
+          id?: string
+          mime_type: string
+          session_id: string
+          tone_keywords?: string[]
+          tone_summary?: string | null
+        }
+        Update: {
+          analyzed_at?: string | null
+          created_at?: string
+          expires_at?: string
+          file_name?: string
+          file_path?: string
+          file_size_bytes?: number
+          file_url?: string
+          id?: string
+          mime_type?: string
+          session_id?: string
+          tone_keywords?: string[]
+          tone_summary?: string | null
+        }
+        Relationships: []
+      }
+      builder_regions: {
+        Row: {
+          blurb: string | null
+          created_at: string
+          hero_image_url: string | null
+          id: string
+          key: string
+          label: string
+          lat: number
+          lng: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          blurb?: string | null
+          created_at?: string
+          hero_image_url?: string | null
+          id?: string
+          key: string
+          label: string
+          lat: number
+          lng: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          blurb?: string | null
+          created_at?: string
+          hero_image_url?: string | null
+          id?: string
+          key?: string
+          label?: string
+          lat?: number
+          lng?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      builder_routing_rules: {
+        Row: {
+          base_price_per_person_eur: number
+          created_at: string
+          default_pace: string
+          id: string
+          is_active: boolean
+          max_driving_hours: number
+          max_experience_hours: number
+          max_stops: number
+          min_stops: number
+          pace_multiplier_balanced: number
+          pace_multiplier_full: number
+          pace_multiplier_relaxed: number
+          updated_at: string
+        }
+        Insert: {
+          base_price_per_person_eur?: number
+          created_at?: string
+          default_pace?: string
+          id?: string
+          is_active?: boolean
+          max_driving_hours?: number
+          max_experience_hours?: number
+          max_stops?: number
+          min_stops?: number
+          pace_multiplier_balanced?: number
+          pace_multiplier_full?: number
+          pace_multiplier_relaxed?: number
+          updated_at?: string
+        }
+        Update: {
+          base_price_per_person_eur?: number
+          created_at?: string
+          default_pace?: string
+          id?: string
+          is_active?: boolean
+          max_driving_hours?: number
+          max_experience_hours?: number
+          max_stops?: number
+          min_stops?: number
+          pace_multiplier_balanced?: number
+          pace_multiplier_full?: number
+          pace_multiplier_relaxed?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      builder_stops: {
+        Row: {
+          blurb: string | null
+          canonical_key: string | null
+          compatible_with: string[]
+          created_at: string
+          duration_minutes: number
+          id: string
+          image_url: string | null
+          intention_tags: string[]
+          is_active: boolean
+          key: string
+          label: string
+          lat: number
+          lng: number
+          mood_tags: string[]
+          open_from: string | null
+          open_to: string | null
+          pace_tags: string[]
+          region_key: string
+          source_tour_keys: string[]
+          tag: string | null
+          updated_at: string
+          variant_bucket: string | null
+          variant_label: string | null
+          weight: number
+          who_tags: string[]
+        }
+        Insert: {
+          blurb?: string | null
+          canonical_key?: string | null
+          compatible_with?: string[]
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          image_url?: string | null
+          intention_tags?: string[]
+          is_active?: boolean
+          key: string
+          label: string
+          lat: number
+          lng: number
+          mood_tags?: string[]
+          open_from?: string | null
+          open_to?: string | null
+          pace_tags?: string[]
+          region_key: string
+          source_tour_keys?: string[]
+          tag?: string | null
+          updated_at?: string
+          variant_bucket?: string | null
+          variant_label?: string | null
+          weight?: number
+          who_tags?: string[]
+        }
+        Update: {
+          blurb?: string | null
+          canonical_key?: string | null
+          compatible_with?: string[]
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          image_url?: string | null
+          intention_tags?: string[]
+          is_active?: boolean
+          key?: string
+          label?: string
+          lat?: number
+          lng?: number
+          mood_tags?: string[]
+          open_from?: string | null
+          open_to?: string | null
+          pace_tags?: string[]
+          region_key?: string
+          source_tour_keys?: string[]
+          tag?: string | null
+          updated_at?: string
+          variant_bucket?: string | null
+          variant_label?: string | null
+          weight?: number
+          who_tags?: string[]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "builder_stops_region_key_fkey"
+            columns: ["region_key"]
+            isOneToOne: false
+            referencedRelation: "builder_regions"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      builder_tour_sources: {
+        Row: {
+          blurb: string | null
+          created_at: string
+          duration_text: string | null
+          exclusions: string[]
+          id: string
+          inclusions: string[]
+          pickup_zone: string | null
+          source_url: string
+          title: string
+          tour_key: string
+          updated_at: string
+          varies_by_option: string[]
+        }
+        Insert: {
+          blurb?: string | null
+          created_at?: string
+          duration_text?: string | null
+          exclusions?: string[]
+          id?: string
+          inclusions?: string[]
+          pickup_zone?: string | null
+          source_url: string
+          title: string
+          tour_key: string
+          updated_at?: string
+          varies_by_option?: string[]
+        }
+        Update: {
+          blurb?: string | null
+          created_at?: string
+          duration_text?: string | null
+          exclusions?: string[]
+          id?: string
+          inclusions?: string[]
+          pickup_zone?: string | null
+          source_url?: string
+          title?: string
+          tour_key?: string
+          updated_at?: string
+          varies_by_option?: string[]
+        }
+        Relationships: []
+      }
+      builder_tour_stops: {
+        Row: {
+          created_at: string
+          duration_minutes: number
+          id: string
+          optional: boolean
+          position: number
+          stop_canonical: string
+          tour_key: string
+          variant_bucket: string
+        }
+        Insert: {
+          created_at?: string
+          duration_minutes: number
+          id?: string
+          optional?: boolean
+          position: number
+          stop_canonical: string
+          tour_key: string
+          variant_bucket: string
+        }
+        Update: {
+          created_at?: string
+          duration_minutes?: number
+          id?: string
+          optional?: boolean
+          position?: number
+          stop_canonical?: string
+          tour_key?: string
+          variant_bucket?: string
+        }
+        Relationships: []
+      }
+      experience_images: {
+        Row: {
+          alt_text: string
+          created_at: string
+          id: string
+          image_type: string
+          image_url: string
+          is_active: boolean
+          mood_tags: string[]
+          occasion_tags: string[]
+          priority_score: number
+          region_key: string | null
+          related_stop_key: string | null
+          related_tour_id: string | null
+          source_url: string | null
+          title: string | null
+          updated_at: string
+          usage_role: string
+        }
+        Insert: {
+          alt_text: string
+          created_at?: string
+          id?: string
+          image_type?: string
+          image_url: string
+          is_active?: boolean
+          mood_tags?: string[]
+          occasion_tags?: string[]
+          priority_score?: number
+          region_key?: string | null
+          related_stop_key?: string | null
+          related_tour_id?: string | null
+          source_url?: string | null
+          title?: string | null
+          updated_at?: string
+          usage_role?: string
+        }
+        Update: {
+          alt_text?: string
+          created_at?: string
+          id?: string
+          image_type?: string
+          image_url?: string
+          is_active?: boolean
+          mood_tags?: string[]
+          occasion_tags?: string[]
+          priority_score?: number
+          region_key?: string | null
+          related_stop_key?: string | null
+          related_tour_id?: string | null
+          source_url?: string | null
+          title?: string | null
+          updated_at?: string
+          usage_role?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "experience_images_region_key_fkey"
+            columns: ["region_key"]
+            isOneToOne: false
+            referencedRelation: "builder_regions"
+            referencedColumns: ["key"]
+          },
+          {
+            foreignKeyName: "experience_images_related_stop_key_fkey"
+            columns: ["related_stop_key"]
+            isOneToOne: false
+            referencedRelation: "builder_stops"
+            referencedColumns: ["key"]
+          },
+        ]
+      }
+      import_mapping_rules: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          name: string
+          notes: string | null
+          rules: Json
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name: string
+          notes?: string | null
+          rules?: Json
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          notes?: string | null
+          rules?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      import_runs: {
+        Row: {
+          created_at: string
+          error: string | null
+          id: string
+          ran_by: string | null
+          status: string
+          tours_failed: number
+          tours_imported: number
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          ran_by?: string | null
+          status: string
+          tours_failed?: number
+          tours_imported?: number
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          id?: string
+          ran_by?: string | null
+          status?: string
+          tours_failed?: number
+          tours_imported?: number
+        }
+        Relationships: []
+      }
+      imported_tours: {
+        Row: {
+          ai_model: string | null
+          blurb: string
+          duration: string
+          duration_hours: string
+          duration_label: string
+          fits_best: string
+          highlights: string[]
+          id: string
+          image_url: string | null
+          imported_at: string
+          pace: string
+          pace_cues: string[]
+          price_from: number
+          region: string
+          region_label: string
+          source_url: string
+          stops: Json
+          styles: string[]
+          theme: string
+          tier: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          ai_model?: string | null
+          blurb: string
+          duration: string
+          duration_hours: string
+          duration_label: string
+          fits_best: string
+          highlights?: string[]
+          id: string
+          image_url?: string | null
+          imported_at?: string
+          pace: string
+          pace_cues?: string[]
+          price_from: number
+          region: string
+          region_label: string
+          source_url: string
+          stops?: Json
+          styles?: string[]
+          theme: string
+          tier: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          ai_model?: string | null
+          blurb?: string
+          duration?: string
+          duration_hours?: string
+          duration_label?: string
+          fits_best?: string
+          highlights?: string[]
+          id?: string
+          image_url?: string | null
+          imported_at?: string
+          pace?: string
+          pace_cues?: string[]
+          price_from?: number
+          region?: string
+          region_label?: string
+          source_url?: string
+          stops?: Json
+          styles?: string[]
+          theme?: string
+          tier?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      cleanup_expired_builder_references: { Args: never; Returns: number }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+    }
+    Enums: {
+      app_role: "admin" | "moderator" | "user"
+      booking_status: "pending" | "paid" | "cancelled" | "refunded" | "failed"
+      booking_type: "tailored" | "builder" | "multi-day" | "signature"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+      booking_status: ["pending", "paid", "cancelled", "refunded", "failed"],
+      booking_type: ["tailored", "builder", "multi-day", "signature"],
+    },
+  },
+} as const

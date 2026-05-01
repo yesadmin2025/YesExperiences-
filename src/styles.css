@@ -1,0 +1,3483 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+@source "../src";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --breakpoint-xs: 380px;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-warm: var(--gold-warm);
+  --color-gold-deep: var(--gold-deep);
+  --color-teal: var(--teal);
+  --color-teal-2: var(--teal-2);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-charcoal-deep: var(--charcoal-deep);
+
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-serif: Georgia, "Cormorant Garamond", "Newsreader", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-script: "Kaushan Script", cursive;
+
+  --shadow-elegant: 0 30px 60px -30px color-mix(in oklab, var(--teal) 30%, transparent);
+  --shadow-card: 0 20px 40px -24px rgba(46, 46, 46, 0.18);
+  --shadow-card-hover: 0 28px 55px -22px rgba(41, 91, 97, 0.22);
+  --shadow-cta: 0 8px 20px -10px rgba(41, 91, 97, 0.35);
+  --shadow-cta-hover: 0 14px 30px -12px rgba(41, 91, 97, 0.45);
+  --shadow-cta-light: 0 6px 18px -10px rgba(46, 46, 46, 0.22);
+}
+
+:root {
+  --radius: 0.5rem;
+
+  /* Brand — locked palette, used site-wide. */
+  --teal: #295B61;
+  --teal-2: #2A7C82;
+  --gold: #C9A96A;
+  --gold-soft: #E1CFA6;
+  /* Refined champagne accents — additive, do NOT replace --gold/--gold-soft.
+     --gold-warm: a touch warmer, used for hover/active sheen so the accent
+     doesn't read grey on ivory. --gold-deep: deeper rim for thin rules and
+     button hairlines so gold remains visible without going yellow. */
+  --gold-warm: #D8BE82;
+  --gold-deep: #B89452;
+  --ivory: #FAF8F3;
+  --sand: #F4EFE7;
+  --charcoal: #2E2E2E;
+  /* Secondary text — was #5A5A5A, deepened to #555555 so secondary copy on
+     mobile clears 7:1 contrast on ivory and never reads as washed grey. */
+  --charcoal-soft: #555555;
+  --charcoal-deep: #1F1F1F;
+
+  /* ─────────────────────────────────────────────────────────────
+     EDITORIAL PALETTE v2 — additive, non-breaking.
+     Warm-neutral system to live alongside the legacy --teal/--gold
+     tokens. Existing components keep working; new components and
+     refactored sections opt in via these vars. Rule: site lives 80%
+     in warm neutrals, 15% in ink, 5% in coloured accents. Gold is
+     micro-detail only, never a primary CTA fill.
+     ─────────────────────────────────────────────────────────────
+     HARD ALIAS: every Editorial v2 token now resolves to one of
+     the 8 brand-board tokens. No raw hex here. Any stray usage
+     (.btn-editorial-*, .surface-card, .ink-text, .accent-*, etc.)
+     therefore renders in brand teal/gold/ivory/sand/charcoal only.
+     Do NOT reintroduce raw hex values in this block. */
+  --ink: var(--charcoal);
+  --ink-soft: var(--charcoal-soft);
+  --ivory-warm: var(--ivory);
+  --stone: var(--sand);
+  --stone-line: var(--sand);
+  --surface-warm: var(--ivory);
+  --surface-muted: var(--sand);
+
+  --accent-wine: var(--teal);
+  --accent-sea: var(--teal);
+  --accent-olive: var(--teal-2);
+  --accent-gold: var(--gold);
+
+  /* Editorial radii — coexist with the legacy --radius scale. */
+  --radius-soft: 10px;
+  --radius-card: 16px;
+  --radius-pill: 24px;
+
+  /* Fixed spacing scale — 4 / 8 / 12 / 16 / 24 / 32 / 48 / 72 / 96. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 96px;
+
+  /* Section rhythm aligned with the new scale.
+     Mobile bumped 48 → 64px so adjacent sections breathe (target band
+     56–72px). Desktop unchanged. */
+  --section-gap-mobile: 64px;
+  --section-gap-desktop: 96px;
+
+  /* Editorial shadows — softer, warmer than the legacy teal-tinted set. */
+  --shadow-soft: 0 8px 24px rgba(20, 21, 24, 0.08);
+  --shadow-hover: 0 16px 36px rgba(20, 21, 24, 0.12);
+
+  /* Motion language — short, functional, reusable. */
+  --transition-fast: 180ms ease;
+  --transition-base: 220ms ease;
+  --transition-slow: 320ms ease;
+  --motion-lift: -2px;
+  --motion-image-zoom: 1.03;
+
+
+  /* Semantic — restored to brand board v1 (2026-04-25).
+     The 8 canonical tokens above (--teal/--teal-2/--gold/--gold-soft/
+     --ivory/--sand/--charcoal/--charcoal-soft) are the single source
+     of truth; semantic vars below map directly onto them.
+
+     The Editorial Palette v2 tokens (--ink/--ivory-warm/--accent-*) stay
+     defined for opt-in editorial micro-details only (e.g. .btn-editorial-*,
+     .surface-card), but they DO NOT replace the brand colours. */
+  --background: var(--ivory);
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--charcoal);
+  --primary: var(--teal);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--charcoal);
+  --muted: var(--sand);
+  --muted-foreground: var(--charcoal-soft);
+  --accent: var(--gold);
+  --accent-foreground: var(--charcoal);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --border: rgba(46, 46, 46, 0.12);
+  --input: rgba(46, 46, 46, 0.18);
+  --ring: var(--teal);
+
+  /* Shared vertical rhythm — used by .section-y / -lg / -sm / -app */
+  --section-y: 4rem;
+  --section-y-lg: 5rem;
+  --section-y-sm: 3rem;
+  --section-y-app: 1.5rem; /* compact rhythm for interactive workspaces */
+
+  /* ─────────────────────────────────────────────────────────────
+     CTA LABEL GLOW API
+     Two-tier text-shadow on hover: a tight "halo" hugging the
+     letterforms + a wider "bloom" for atmospheric warmth.
+     Tuned per-variant so the primary (white on teal) and secondary
+     (ivory on dark) can each carry the right amount of light without
+     ever fattening the type. Bump `*-opacity` for visibility, bump
+     `*-blur` for softness — keep blur modest to preserve thinness.
+
+     Override scopes: :root → .hero-cta-group → .cta-primary etc.
+  ──────────────────────────────────────────────────────────────── */
+  /* Primary (white type, teal surface) — needs slightly more light to
+     read as "lit" against the bright fill. */
+  --cta-primary-halo-blur: 4px;
+  --cta-primary-halo-opacity: 26%;
+  --cta-primary-bloom-blur: 18px;
+  --cta-primary-bloom-opacity: 16%;
+
+  /* Secondary (ivory type, dark glass) — dark backdrop already lifts
+     the type; keep glow a touch lighter so it stays subordinate. */
+  --cta-secondary-halo-blur: 4px;
+  --cta-secondary-halo-opacity: 22%;
+  --cta-secondary-bloom-blur: 18px;
+  --cta-secondary-bloom-opacity: 13%;
+
+  /* ─────────────────────────────────────────────────────────────
+     HERO CTA ATTENTION-PULSE API
+     A small set of CSS variables that drive the one-shot gold halo
+     bloom on .cta-attention buttons. Override at any scope to retune
+     the pulse without touching JSX or component code:
+
+       :root             → site-wide default
+       .hero-cta-group   → tweak both hero CTAs at once
+       .cta-primary, …   → per-variant override
+       inline style      → per-instance (last resort)
+
+     Defaults below match the hero copy fade-in (heroFade ends at
+     1.25s + 1.4s = 2.65s) so the pulse fires right after the text
+     settles. The secondary CTA carries a +140ms stagger so the two
+     halos never bloom in lockstep (which reads as mechanical).
+
+       --cta-pulse-delay      when the pulse begins (default 2.9s)
+       --cta-pulse-duration   length of the bloom (default 1.6s)
+       --cta-pulse-easing     timing function (default critically-
+                              damped ease-out, matches hero parallax)
+       --cta-pulse-iterations how many times it fires (default 1 —
+                              set to "infinite" for demos/recordings)
+       --cta-pulse-stagger    extra delay applied to non-primary
+                              CTAs in a hero group (default 140ms)
+     ───────────────────────────────────────────────────────────── */
+  --cta-pulse-delay: 2.9s;
+  --cta-pulse-duration: 1.6s;
+  --cta-pulse-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --cta-pulse-iterations: 1;
+  --cta-pulse-stagger: 140ms;
+
+  /* Ambient gold-edge breathing — a slow, low-amplitude opacity drift
+     on the hero CTA's inset gold rim. Reads as "the button is alive"
+     without being loud (peak opacity 0.55, never 1.0). Stops on hover
+     so the active state owns the gold accent. Tune at any scope:
+
+       --cta-breathe-duration   full cycle length (default 6s)
+       --cta-breathe-easing     timing function (default ease-in-out)
+       --cta-breathe-peak       max rim opacity (default 0.55)
+       --cta-breathe-stagger    extra delay for staggered CTAs
+                                (default -3s = anti-phase)
+   */
+  --cta-breathe-duration: 6s;
+  --cta-breathe-easing: ease-in-out;
+  --cta-breathe-peak: 0.55;
+  --cta-breathe-stagger: -3s;
+
+  /* ─────────────────────────────────────────────────────────────
+     LOGO CRISPNESS TOKENS
+     Two named theme tokens drive the .logo-mark--* utility classes.
+     Override at any scope (e.g. a campaign hero with a sand surface
+     could redefine --logo-filter-teal-on-ivory locally) without
+     touching component code.
+
+       --logo-filter-teal-on-ivory   Navbar (teal artwork on white)
+       --logo-filter-gold-on-charcoal Footer (gold artwork on charcoal-deep)
+
+     Both stay below ~2.0 ΔE so the approved brand hex is preserved.
+     No drop-shadow / no blur — halo spill is eliminated by construction.
+     ───────────────────────────────────────────────────────────── */
+  --logo-filter-teal-on-ivory: contrast(1.02) saturate(1);
+  --logo-filter-gold-on-charcoal: contrast(1.03) saturate(1);
+
+  /* Optical-size compensation per theme.
+     The two source PNGs render at different perceived weights even at
+     identical pixel heights — the gold strokes "bloom" against the dark
+     charcoal surface (low-luminance contrast = chromatic spread), so the
+     gold mark reads ~5% heavier than the teal one. We counter by scaling
+     the gold variant down to ~95% so its stroke mass matches the teal
+     variant on the white header. The teal variant stays at 100%. */
+  --logo-scale-teal-on-ivory: 1;
+  --logo-scale-gold-on-charcoal: 0.95;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-y: 8rem;
+    --section-y-lg: 11rem;
+    --section-y-sm: 4.5rem;
+    --section-y-app: 3rem;
+  }
+}
+
+.dark {
+  --background: var(--charcoal);
+  --foreground: var(--ivory);
+  --card: #1f1f1f;
+  --card-foreground: var(--ivory);
+  --primary: var(--gold);
+  --primary-foreground: var(--charcoal);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    /* No global `scroll-behavior: smooth` — the JS anchor handler in
+       src/lib/smooth-anchor-scroll.ts is the single source of truth for
+       smooth scrolling, and it already respects prefers-reduced-motion.
+       Native CSS smooth-scroll on top would double-animate every
+       programmatic scroll (back/forward, focus, hashchange) and is the
+       main cause of the "fighting / snapping back" feel. */
+    /* Anchor scrolls land below the fixed navbar so jumps to #section
+       feel intentional, never "cut off". The three tiers mirror the
+       Navbar height ramp (80 / 88 / 96px). Per-section scroll-mt-*
+       utilities still win when finer control is needed. */
+    scroll-padding-top: 5rem; /* 80px — mobile navbar */
+    /* Belt-and-braces: prevent any descendant overflow from creating
+       horizontal scroll on mobile. */
+    overflow-x: clip;
+  }
+  @media (min-width: 768px) {
+    html { scroll-padding-top: 5.5rem; } /* 88px — tablet navbar */
+  }
+  @media (min-width: 1024px) {
+    html { scroll-padding-top: 6rem; } /* 96px — desktop navbar */
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    /* Body weight raised from 380 → 410 — kills the "weak grey text" feel
+       on mobile while staying premium. Headings still ride lighter for
+       editorial contrast. */
+    font-weight: 410;
+    font-feature-settings: "ss01", "cv11", "kern", "calt";
+    letter-spacing: 0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  p {
+    color: var(--charcoal);
+  }
+  /* Secondary copy weight — body inherits 410, but Tailwind utilities
+     applied to leaf nodes (e.g. <span class="text-[12px] ...">) sometimes
+     reset weight via the cascade. The deepened --charcoal-soft (#555)
+     plus the body-level 410 already keep secondary text crisp on mobile;
+     no extra selector needed. */
+  /* ─────────────────────────────────────────────────────────────
+     TYPOGRAPHIC HIERARCHY — couture, restrained, premium.
+     Thinner weight curve so display type reads as fine couture rather
+     than a heavy template. Optical kerning + ligatures on for crisp
+     serif joins. Contrast stays AA via charcoal-deep.
+     ───────────────────────────────────────────────────────────── */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.014em;
+    color: var(--charcoal-deep);
+    text-wrap: balance;
+    font-feature-settings: "kern", "liga", "calt", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1 {
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
+  }
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+  }
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    line-height: 1.2;
+  }
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  h5,
+  h6 {
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    line-height: 1.35;
+  }
+  /* Italic emphasis inside display headings keeps the Georgia serif —
+     creates the editorial Montserrat-Bold + Georgia-italic pairing. */
+  h1 em,
+  h2 em,
+  h3 em,
+  h1 .italic,
+  h2 .italic,
+  h3 .italic {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-style: italic;
+  }
+  /* Subtle, tactile link hover across the page */
+  a {
+    transition: color 220ms ease;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1240px] px-6 md:px-10;
+  }
+  /* SHARED VERTICAL RHYTHM — one token controls the breathing room
+     between every section so the whole page reads as one calm cadence.
+       .section-y    standard section padding
+       .section-y-lg taller (anchor sections like Builder)
+       .section-y-sm shorter (trust strip, two-card rows) */
+  .section-y {
+    padding-top: var(--section-y);
+    padding-bottom: var(--section-y);
+  }
+  .section-y-lg {
+    padding-top: var(--section-y-lg);
+    padding-bottom: var(--section-y-lg);
+  }
+  .section-y-sm {
+    padding-top: var(--section-y-sm);
+    padding-bottom: var(--section-y-sm);
+  }
+  .section-y-app {
+    padding-top: var(--section-y-app);
+    padding-bottom: var(--section-y-app);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     HERO H1 — display rhythm tuned per breakpoint.
+     Mobile: airier line-height for readability at small sizes.
+     Tablet → desktop: tracking tightens and leading compresses
+     so the display sizes feel composed and editorial.
+     ───────────────────────────────────────────────────────────── */
+  .hero-h1 {
+    letter-spacing: -0.012em;
+    line-height: 1.08;
+  }
+  @media (min-width: 640px) {
+    .hero-h1 {
+      letter-spacing: -0.014em;
+      line-height: 1.04;
+    }
+  }
+  @media (min-width: 768px) {
+    .hero-h1 {
+      letter-spacing: -0.018em;
+      line-height: 1.14;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-h1 {
+      letter-spacing: -0.022em;
+      line-height: 1.1;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     HERO MOBILE VERTICAL RHYTHM — locked tokens.
+     The seam between the secondary CTA, the instant-confirmation
+     microcopy and the two-line "WE SAY YES" signature is the most
+     fragile part of the mobile hero: any tightening here makes the
+     section feel cramped and breaks the premium "Story → Action →
+     Trust → Signature" flow.
+
+     These tokens are the ONLY source of truth for those gaps and
+     the internal line gap of the brand signature on mobile. They
+     are locked by an e2e test (`hero-mobile-rhythm.spec.ts`); do
+     not bypass them with ad-hoc `mt-*` utilities on the affected
+     elements.
+
+     - hero-rhythm-cta-to-microcopy : secondary CTA → microcopy
+     - hero-rhythm-microcopy-to-signature : microcopy → brand line
+     - hero-rhythm-signature-line-gap : gap between the two lines
+       of "WHATEVER YOU HAVE IN MIND, / WE SAY YES."
+     ───────────────────────────────────────────────────────────── */
+  :root {
+    /* Mobile rhythm — tightened pass for the cohesive "signature moment".
+       Each gap was deliberately reduced so the secondary CTA, the
+       microcopy reassurance and the two-line brand sign-off read as
+       ONE flowing closing block instead of three floating elements:
+         - cta-to-microcopy 40 → 28px : microcopy now feels like a
+           caption attached to the buttons, not a separate paragraph.
+         - microcopy-to-signature 56 → 44px : pulls the signature up
+           into the safe-area, removing the empty void that used to
+           sit beneath it on small viewports.
+         - signature-line-gap 6 → 3px : the two halves of "WHATEVER
+           YOU HAVE IN MIND, / WE SAY YES." now read as a single
+           signature unit, exactly as the brand directive requires. */
+    --hero-rhythm-cta-to-microcopy: 28px;
+    --hero-rhythm-microcopy-to-signature: 44px;
+    --hero-rhythm-signature-line-gap: 3px;
+  }
+  @media (min-width: 768px) {
+    :root {
+      --hero-rhythm-cta-to-microcopy: 24px;
+      --hero-rhythm-microcopy-to-signature: 52px;
+      --hero-rhythm-signature-line-gap: 4px;
+    }
+  }
+  .hero-rhythm-cta-to-microcopy {
+    margin-top: var(--hero-rhythm-cta-to-microcopy) !important;
+  }
+  .hero-rhythm-microcopy-to-signature {
+    margin-top: var(--hero-rhythm-microcopy-to-signature) !important;
+  }
+  .hero-rhythm-signature-line-gap {
+    gap: var(--hero-rhythm-signature-line-gap) !important;
+  }
+
+  /* Hero CTA sizing contract — one class, two variants, identical box.
+     Keeps primary + secondary equal even when copy length or variant
+     styling changes. The icon is absolutely pinned, so label length can
+     never change the button geometry or arrow alignment. */
+  .hero-cta-button {
+    height: 72px;
+    padding: 18px 26px 18px 24px;
+    font-size: 11px;
+    line-height: 1.25;
+    font-weight: 680;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11", "cpsp";
+  }
+  .hero-cta-button > span {
+    display: block;
+    max-width: calc(100% - 4px);
+    text-wrap: balance;
+  }
+  .hero-cta-button svg {
+    color: var(--gold-soft);
+    filter: drop-shadow(0 0 8px color-mix(in oklab, var(--gold) 45%, transparent));
+    transition: color 300ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .hero-cta-button:hover svg {
+    color: var(--gold);
+  }
+  @media (min-width: 768px) {
+    .hero-cta-button {
+      height: 70px;
+      padding: 18px 28px 18px 26px;
+      font-size: 11.5px;
+      line-height: 1.25;
+      letter-spacing: 0.09em;
+      font-weight: 680;
+    }
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.28em] text-[color:var(--charcoal-soft)];
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    /* Warmer rim — was --gold (#C9A96A) which sometimes reads grey-on-ivory.
+       --gold-deep (#B89452) keeps the rule visible without going yellow. */
+    background: var(--gold-deep);
+  }
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--gold-deep) 20%,
+      var(--gold-deep) 80%,
+      transparent
+    );
+  }
+  .serif {
+    font-family: var(--font-serif);
+  }
+  .script {
+    font-family: var(--font-script);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     SHARED TYPOGRAPHY SCALE — homepage + content pages.
+     One source of truth so every section stays in proportion.
+
+       .t-display   Hero-only display headline       (mobile→desktop)
+       .t-h1        Anchor section headline (Builder, hero-of-section)
+       .t-h2        Standard section headline        (most sections)
+       .t-h3        Card / sub-section headline
+       .t-eyebrow   Small all-caps label above headline
+       .t-lead      Section intro paragraph (16/17px)
+       .t-body      Default paragraph (15/16px)
+       .t-meta      Small caption / micro-label
+
+     Headings inherit serif + tracking from base h1–h6. Body classes
+     pin the sans family + readable line-height. Use mt-* for vertical
+     spacing — the scale never bakes in margins.
+     ───────────────────────────────────────────────────────────── */
+  /* Typography v3 — all headlines use Montserrat (--font-display).
+     Georgia (--font-serif) appears ONLY for inline italic emphasis
+     inside headlines, handled by the base h1/h2/h3 em rules above.
+     Mobile sizes are tuned by the proportional refinement pass:
+       .t-display 36px (32–36 hero band)
+       .t-h1      32px (Builder / anchor — 30–34 band)
+       .t-h2      ~28.5px (other section titles — 28–32 band)
+       .t-h3      ~23.5px (cards — 22–26 band) */
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.25rem;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+  }
+  @media (min-width: 768px) {
+    .t-display {
+      font-size: 4rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .t-display {
+      font-size: 4.75rem;
+      line-height: 0.98;
+    }
+  }
+  .t-h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+  }
+  @media (min-width: 768px) {
+    .t-h1 {
+      font-size: 3.75rem;
+      line-height: 1.04;
+    }
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.78rem;
+    line-height: 1.18;
+    letter-spacing: -0.014em;
+  }
+  @media (min-width: 768px) {
+    .t-h2 {
+      font-size: 2.25rem;
+      line-height: 1.1;
+    }
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.47rem;
+    line-height: 1.22;
+    letter-spacing: -0.012em;
+  }
+  @media (min-width: 768px) {
+    .t-h3 {
+      font-size: 1.75rem;
+      line-height: 1.18;
+    }
+  }
+  .t-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--charcoal-soft);
+  }
+  .t-lead {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  @media (min-width: 768px) {
+    .t-lead {
+      font-size: 17px;
+    }
+  }
+  .t-body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.7;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  @media (min-width: 768px) {
+    .t-body {
+      font-size: 16px;
+    }
+  }
+  .t-meta {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--charcoal-soft);
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     CTA SYSTEM — premium, tactile, layered.
+     Each button is a small composition:
+       • base fill (solid or translucent)
+       • inset highlight (top hairline of light) for material depth
+       • outer shadow stack (close + ambient) for lift
+       • animated gold sheen (::before) sweeping left→right on hover
+       • idle gold-rim "breathing" (::after) — barely-perceptible
+         8s opacity pulse that gives the button a sense of being
+         alive even before the cursor arrives
+       • arrow glide handled inline via .group / group-hover
+
+     Motion language is tuned to complement the hero parallax:
+       • Lift: -2px (was -3px) so it harmonizes with the parallax's
+         ≤8px image drift instead of out-jumping it.
+       • Easing: 520ms cubic-bezier(0.16, 1, 0.3, 1) — the same
+         critically-damped feel as the parallax (12%/frame ease),
+         so hover settle and pointer settle share one rhythm.
+       • Sheen: 1100ms (was 900ms) with a wider, softer gold band —
+         feels like ambient light catching the surface, not a flash.
+       • Pointer-aware micro-tilt: the hero CTAs read --hero-px /
+         --hero-py and counter-shift ≤1.5px opposite to the parallax,
+         so when the image drifts left the buttons drift slightly
+         right — reinforcing the depth illusion.
+     ───────────────────────────────────────────────────────────── */
+
+  /* Idle gold-rim breathing — used by ::after on hero CTAs. Opacity
+     drifts 0 → peak → 0 over a slow cycle. Peak is var-driven so it
+     can be retuned without editing keyframes. */
+  /* Neutralised (Patch 1, brand guardrails — no flashy hover
+     choreography, no autoplay glow). Kept as no-op so existing
+     .cta-breathe references keep parsing until per-page refactor. */
+  @keyframes ctaRimBreathe {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 0; }
+  }
+
+  /* One-shot attention pulse — fires ONCE shortly after the hero copy
+     finishes fading in, drawing the eye to the conversion anchors
+     before going completely quiet. Two coordinated tracks:
+       • outer halo (::before): bloom from scale(0.92, opacity 0) →
+         scale(1.18, opacity 0.85) → settle back to rest. Reads as a
+         soft gold "breath" of light, not a blink.
+       • base (button itself): a tiny scale impulse (1 → 1.025 → 1)
+         composed on top of the parallax tilt via CSS transforms on
+         a separate pseudo path — see .cta-attention below.
+     Total duration 1.6s, runs exactly once, then leaves no residual
+     state — hover behavior is untouched after the pulse completes. */
+  /* Neutralised (Patch 1) — pulse halo no-op. */
+  @keyframes ctaAttentionHalo {
+    0%, 100% { opacity: 0; transform: none; }
+  }
+
+  /* Opt-in utility — apply alongside .cta-primary / .cta-secondary-dark
+     on the hero buttons only. We animate ONLY the ::before halo so the
+     button's own transform (which carries the parallax tilt) is never
+     overwritten — no fight with the pointer-tracking translate3d().
+
+     All four animation parameters are driven by the CSS variable API
+     declared in :root (see HERO CTA ATTENTION-PULSE API above). Override
+     any variable at any scope to retune without touching JSX:
+
+       <Link className="cta-primary cta-attention" />        → defaults
+       <Link className="cta-attention" data-cta-stagger />   → +stagger
+       <div style={{ '--cta-pulse-duration': '2.4s' }}>      → scope
+       :root { --cta-pulse-iterations: infinite; }           → demos
+
+     No fill-mode: once the pulse ends, animation styles release and the
+     existing hover transition takes over, so hover still blooms the
+     halo normally afterward. */
+  .cta-attention::before {
+    animation-name: ctaAttentionHalo;
+    animation-duration: var(--cta-pulse-duration, 1.6s);
+    animation-timing-function: var(--cta-pulse-easing, cubic-bezier(0.16, 1, 0.3, 1));
+    animation-delay: var(--cta-pulse-delay, 0s);
+    animation-iteration-count: var(--cta-pulse-iterations, 1);
+  }
+
+  /* Stagger hook — add `data-cta-stagger` on any non-anchor CTA in a
+     hero group to push its delay by --cta-pulse-stagger. Keeps the two
+     halos out of phase without per-instance inline styles. */
+  .cta-attention[data-cta-stagger]::before {
+    animation-delay: calc(var(--cta-pulse-delay, 0s) + var(--cta-pulse-stagger, 0ms));
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     Opt-in utility — slow ambient gold-edge breathing on the
+     button's ::after pseudo. Apply alongside .cta-primary or
+     .cta-secondary-dark on hero CTAs only. Stops cleanly on
+     hover/focus so the active state owns the gold accent.
+     Driven by the --cta-breathe-* API in :root. */
+  .cta-breathe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold) 50%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    animation: ctaRimBreathe var(--cta-breathe-duration, 6s) var(--cta-breathe-easing, ease-in-out)
+      infinite;
+  }
+  /* Stagger hook — add `data-cta-stagger` to push the breathing into
+     anti-phase with its sibling. Default stagger is -3s (half-cycle of
+     the 6s default), so two CTAs never breathe in lockstep. */
+  .cta-breathe[data-cta-stagger]::after {
+    animation-delay: var(--cta-breathe-stagger, -3s);
+  }
+  .cta-breathe:hover::after,
+  .cta-breathe:focus-visible::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     Hero CTA group magnetism — when one CTA is hovered, the
+     non-hovered siblings dim slightly (opacity 0.78). Reinforces
+     focus on the hovered choice without stealing the click target.
+     Apply .cta-magnet-group to the parent <div> wrapping the CTAs. */
+  .cta-magnet-group:hover > .cta-primary,
+  .cta-magnet-group:hover > .cta-secondary-dark,
+  .cta-magnet-group:hover > .cta-secondary-light {
+    opacity: 0.78;
+    transition:
+      opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-magnet-group:hover > .cta-primary:hover,
+  .cta-magnet-group:hover > .cta-secondary-dark:hover,
+  .cta-magnet-group:hover > .cta-secondary-light:hover {
+    opacity: 1;
+  }
+
+  /* Lift desync — the two hero CTAs must never lift at the exact same
+     instant (mechanical, less premium). The CTA carrying
+     data-cta-stagger (the secondary in the hero pair) trails the
+     primary by ~110ms on transform AND box-shadow only, so the
+     visual "rise" feels like a wave passing through the pair, not a
+     synchronised twitch. Color/border transitions stay in sync to
+     keep the family unified. The delay applies in both directions
+     (hover-in and hover-out), which is the desired effect — the
+     secondary always settles a beat after the primary. */
+  .cta-magnet-group > [data-cta-stagger] {
+    transition-delay: 110ms;
+    transition-property: transform, box-shadow;
+  }
+
+  /* Reduced-motion: never run the attention pulse, breathing, or
+     magnet dim. The buttons still get their full color/shadow depth
+     — just no movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .cta-attention::before,
+    .cta-breathe::after {
+      animation: none;
+    }
+    .cta-magnet-group:hover > .cta-primary,
+    .cta-magnet-group:hover > .cta-secondary-dark,
+    .cta-magnet-group:hover > .cta-secondary-light {
+      opacity: 1;
+    }
+    .cta-magnet-group > [data-cta-stagger] {
+      transition-delay: 0ms;
+    }
+  }
+
+  /* Primary teal button — anchor of every section's conversion.
+     Subtle vertical gradient (teal → teal-2 at bottom) gives a
+     polished, dimensional surface even at rest. */
+  .cta-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Crisper, more architectural corners — was using browser default
+       (effectively 0) but the perceived softness came from the inset
+       highlight; lock to a small explicit radius so the geometry reads
+       as deliberately squared rather than accidentally pill-like. */
+    border-radius: 2px;
+    background-image: linear-gradient(
+      180deg,
+      var(--teal) 0%,
+      color-mix(in oklab, var(--teal) 88%, var(--teal-2) 12%) 100%
+    );
+    color: #ffffff;
+    /* Hairline gold border — premium restraint over heavy frame.
+       1px @ 55% gold reads as a refined edge, not a hardware bezel.
+       The "thickness" the button needs comes from the soft glow
+       shadow below, not from the line itself. */
+    border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent);
+    /* No text-shadow at rest — clean white type, like a luxury watch
+       face. The label is the message; let it breathe. */
+    box-shadow:
+      /* Inner top-light highlight — material lift, kept subtle */
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 35%, transparent),
+      /* Inner bottom shadow for dimensional weight */ inset 0 -1px 0 0 rgba(0, 0, 0, 0.18),
+      /* Tight contact shadow */ 0 1px 2px rgba(15, 15, 15, 0.18),
+      /* Soft, wide, atmospheric gold halo — the gold "thickness"
+         lives entirely in this diffuse glow, not in a hard ring.
+         Wide spread, low opacity, no tight 1px ring. */
+        0 0 28px -6px color-mix(in oklab, var(--gold) 22%, transparent),
+      /* Atmospheric teal depth shadows */ 0 10px 24px -12px rgba(41, 91, 97, 0.42),
+      0 22px 48px -24px rgba(41, 91, 97, 0.32);
+    /* Pointer-aware micro-tilt + scroll-driven scale.
+       --hero-px / --hero-py (-1 → 1) shift the button ≤1.5px with the
+       parallax field. --cta-scroll-scale (0.94 → 1.02) is set by
+       useCtaScrollScale on the hero CTA group: the button starts a touch
+       compact and grows subtly as the user scrolls into the page. Both
+       fall back to neutral defaults outside the hero. */
+    transform: translate3d(calc(var(--hero-px, 0) * 1.5px), calc(var(--hero-py, 0) * 1px), 0)
+      scale(var(--cta-scroll-scale, 1));
+    transition:
+      background-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      text-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Soft gold halo glow — sits BEHIND the button (z-index: -1) and
+     blooms outward on hover. Replaces the old sweeping sheen with a
+     calmer, premium "presence" cue: the button feels lit from within
+     rather than swept by a moving highlight. Conversion-tested
+     pattern: a steady glow draws the eye without competing for it. */
+  .cta-primary::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--gold) 55%, transparent) 0%,
+      color-mix(in oklab, var(--gold) 18%, transparent) 45%,
+      transparent 75%
+    );
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+      opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .cta-primary:hover {
+    /* Border lifts to full gold but stays 1px — the change is in
+       saturation, not weight. */
+    border-color: color-mix(in oklab, var(--gold) 78%, transparent);
+    background-image: linear-gradient(180deg, var(--teal-2) 0%, var(--teal) 100%);
+    /* Two-tier label glow driven by the CTA glow API tokens above.
+       --cta-primary-halo-* hugs each letterform; --cta-primary-bloom-*
+       adds atmospheric warmth around the word. Tune blur for softness
+       and opacity for visibility independently — the type itself is
+       still font-light, so the glow does the lifting, not the weight. */
+    text-shadow:
+      0 0 var(--cta-primary-halo-blur)
+        color-mix(in oklab, var(--gold) var(--cta-primary-halo-opacity), transparent),
+      0 0 var(--cta-primary-bloom-blur)
+        color-mix(in oklab, var(--gold) var(--cta-primary-bloom-opacity), transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 44%, transparent),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+      0 1px 3px rgba(15, 15, 15, 0.2),
+      /* Airier gold halo — narrower spread (-6px), lower opacity (28%)
+         so the lift doesn't add visual weight. The button feels
+         buoyant, not bigger. */
+        0 0 32px -6px color-mix(in oklab, var(--gold) 28%, transparent),
+      /* Atmospheric depth — softened so the lift reads as elevation,
+         not mass. */ 0 12px
+        26px -14px rgba(41, 91, 97, 0.45),
+      0 24px 50px -28px rgba(201, 169, 106, 0.3);
+    /* Lift -3px (was -4) — gentler elevation. Composed with parallax
+       tilt and the scroll-driven base scale; hover pop reduced to
+       ×1.012 (was ×1.02) so the button rises rather than swells. */
+    transform: translate3d(calc(var(--hero-px, 0) * 1.5px), calc(var(--hero-py, 0) * 1px - 3px), 0)
+      scale(calc(var(--cta-scroll-scale, 1) * 1.012));
+  }
+  .cta-primary:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  .cta-primary:active {
+    transform: translate3d(
+        calc(var(--hero-px, 0) * 1.5px),
+        calc(var(--hero-py, 0) * 1px - 0.5px),
+        0
+      )
+      scale(var(--cta-scroll-scale, 1));
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 45%, transparent),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.22),
+      0 1px 2px rgba(15, 15, 15, 0.22),
+      0 6px 16px -8px rgba(41, 91, 97, 0.45);
+  }
+  .cta-primary:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 55%, transparent),
+      0 0 0 2px var(--ivory),
+      0 0 0 4px var(--gold),
+      0 14px 30px -12px rgba(41, 91, 97, 0.55);
+  }
+
+  /* Secondary outline on dark surfaces (hero, dark sections).
+     Border opacity raised from 55% → 68% so the gold edge clears
+     the WCAG UI 3:1 ratio against bright hero regions (tablet sky
+     was the worst case at 2.80:1; now ≥3.4:1 across all breakpoints).
+     A faint inner top-highlight + ambient gold glow on hover gives
+     it the same material language as the primary without competing. */
+  .cta-secondary-dark {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Match primary radius for a unified, more architectural button family. */
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--ivory);
+    /* Hairline gold border — matches the primary's restrained edge
+       at the EXACT SAME 1px weight so primary + secondary render at
+       identical rendered widths down to the sub-pixel. The "presence"
+       comes from the diffuse glow below, not the line. Slightly higher
+       gold opacity (62%) compensates for the absent fill so the edge
+       still reads as a deliberate gold rim against the hero photograph. */
+    border: 1px solid color-mix(in oklab, var(--gold) 62%, transparent);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    /* No text-shadow at rest — clean ivory type. */
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.1),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+      /* Soft, wide, atmospheric gold halo — pure shadow, no rim ring.
+         Lighter than primary so the secondary stays subordinate. */
+        0 0 24px -6px color-mix(in oklab, var(--gold) 16%, transparent),
+      /* Atmospheric depth */ 0 8px 22px -10px rgba(0, 0, 0, 0.45),
+      0 18px 40px -22px rgba(0, 0, 0, 0.35);
+    /* Same pointer-aware tilt as the primary, plus the shared
+       --cta-scroll-scale so both CTAs grow together as the user
+       scrolls. Falls back to neutral defaults outside the hero. */
+    transform: translate3d(calc(var(--hero-px, 0) * 1.5px), calc(var(--hero-py, 0) * 1px), 0)
+      scale(var(--cta-scroll-scale, 1));
+    transition:
+      background-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      text-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Matching soft gold halo — same conversion cue as the primary,
+     tuned a touch lighter so the secondary stays visually subordinate
+     to the primary teal anchor. */
+  .cta-secondary-dark::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in oklab, var(--gold) 42%, transparent) 0%,
+      color-mix(in oklab, var(--gold) 14%, transparent) 45%,
+      transparent 75%
+    );
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+      opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .cta-secondary-dark:hover {
+    /* Subtle warm tint, no heavy fill */
+    background-color: color-mix(in oklab, var(--gold) 12%, transparent);
+    border-color: color-mix(in oklab, var(--gold) 75%, transparent);
+    color: #ffffff;
+    /* Two-tier label glow driven by --cta-secondary-halo-* and
+       --cta-secondary-bloom-* tokens. Dark backdrop already lifts the
+       ivory type, so this variant runs slightly lighter than the
+       primary by default — retune the tokens at :root or
+       .hero-cta-group to push it harder if needed. */
+    text-shadow:
+      0 0 var(--cta-secondary-halo-blur)
+        color-mix(in oklab, var(--gold) var(--cta-secondary-halo-opacity), transparent),
+      0 0 var(--cta-secondary-bloom-blur)
+        color-mix(in oklab, var(--gold) var(--cta-secondary-bloom-opacity), transparent);
+    /* Lift -3px + ×1.012 — matches the primary's gentler elevation.
+       Scroll scale preserved. */
+    transform: translate3d(calc(var(--hero-px, 0) * 1.5px), calc(var(--hero-py, 0) * 1px - 3px), 0)
+      scale(calc(var(--cta-scroll-scale, 1) * 1.012));
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+      /* Airier gold halo — narrower spread, lower opacity. */ 0 0 28px -6px
+        color-mix(in oklab, var(--gold) 20%, transparent),
+      0 12px 28px -16px rgba(0, 0, 0, 0.45),
+      0 24px 48px -28px rgba(0, 0, 0, 0.4);
+  }
+  .cta-secondary-dark:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  .cta-secondary-dark:active {
+    transform: translate3d(
+        calc(var(--hero-px, 0) * 1.5px),
+        calc(var(--hero-py, 0) * 1px - 0.5px),
+        0
+      )
+      scale(var(--cta-scroll-scale, 1));
+  }
+  .cta-secondary-dark:focus-visible {
+    outline: none;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
+      0 0 0 2px rgba(15, 15, 15, 0.6),
+      0 0 0 4px var(--gold);
+  }
+
+  /* Hero-only conversion finish: equal perceived weight, richer gold
+     presence, and a smoother premium lift. The physical border remains
+     identical (1px) on both CTAs; emphasis comes from light and shadow. */
+  .hero-cta-button.cta-primary,
+  .hero-cta-button.cta-secondary-dark {
+    border-width: 1px;
+    border-style: solid;
+    box-sizing: border-box;
+  }
+  .hero-cta-button.cta-primary {
+    color: var(--ivory);
+    border-color: color-mix(in oklab, var(--gold) 62%, transparent);
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--teal-2) 40%, var(--teal) 60%) 0%,
+      var(--teal) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 44%, transparent),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+      0 0 0 1px color-mix(in oklab, var(--gold) 12%, transparent),
+      0 12px 28px -14px color-mix(in oklab, var(--gold) 46%, transparent),
+      0 26px 58px -30px rgba(41, 91, 97, 0.55);
+  }
+  .hero-cta-button.cta-secondary-dark {
+    border-color: color-mix(in oklab, var(--gold) 62%, transparent);
+    background-color: color-mix(in oklab, var(--charcoal-deep) 54%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 20%, transparent),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.2),
+      0 0 0 1px color-mix(in oklab, var(--gold) 12%, transparent),
+      0 12px 28px -14px color-mix(in oklab, var(--gold) 38%, transparent),
+      0 24px 54px -30px rgba(0, 0, 0, 0.58);
+  }
+  .hero-cta-button.cta-primary:hover,
+  .hero-cta-button.cta-secondary-dark:hover {
+    border-color: color-mix(in oklab, var(--gold) 86%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 color-mix(in oklab, var(--gold-soft) 58%, transparent),
+      inset 0 -1px 0 0 rgba(0, 0, 0, 0.24),
+      0 0 0 1px color-mix(in oklab, var(--gold) 20%, transparent),
+      0 0 36px -8px color-mix(in oklab, var(--gold) 55%, transparent),
+      0 20px 44px -20px color-mix(in oklab, var(--gold) 44%, transparent),
+      0 34px 68px -36px rgba(0, 0, 0, 0.58);
+    text-shadow:
+      0 0 6px color-mix(in oklab, var(--gold) 34%, transparent),
+      0 0 18px color-mix(in oklab, var(--gold-soft) 20%, transparent);
+  }
+  .hero-cta-button.cta-secondary-dark:hover {
+    background-color: color-mix(in oklab, var(--gold) 16%, var(--charcoal-deep) 26%);
+  }
+
+  /* Secondary outline on light surfaces — same material language,
+     tuned for ivory/sand backgrounds. No pointer-tilt (lives outside
+     the parallax-instrumented hero), but same softer timing + sheen
+     so the family stays consistent across the site. */
+  .cta-secondary-light {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    /* Unified radius across the CTA family — keeps the squared,
+       architectural geometry consistent on every surface. */
+    border-radius: 2px;
+    background-color: transparent;
+    color: var(--charcoal);
+    border: 1.5px solid color-mix(in oklab, var(--gold) 65%, transparent);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+      0 4px 12px -8px rgba(46, 46, 46, 0.18);
+    transition:
+      background-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 520ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cta-secondary-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      115deg,
+      transparent 25%,
+      color-mix(in oklab, var(--gold) 14%, transparent) 44%,
+      color-mix(in oklab, var(--gold) 22%, transparent) 50%,
+      color-mix(in oklab, var(--gold) 12%, transparent) 56%,
+      transparent 75%
+    );
+    transform: translateX(-115%);
+    transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+  }
+  .cta-secondary-light:hover {
+    background-color: color-mix(in oklab, var(--gold) 10%, transparent);
+    border-color: var(--gold);
+    color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.7),
+      inset 0 0 0 1px color-mix(in oklab, var(--gold) 20%, transparent),
+      0 10px 24px -14px rgba(201, 169, 106, 0.4),
+      0 18px 40px -24px rgba(46, 46, 46, 0.22);
+  }
+  .cta-secondary-light:hover::before {
+    transform: translateX(115%);
+  }
+  .cta-secondary-light:active {
+    transform: translateY(-0.5px);
+  }
+
+  /* CTA TYPOGRAPHY NORMALIZATION — site-wide.
+     Per brand brief: button text avoids wide letter-spacing and
+     aggressive uppercase. Sentence case, medium weight, normal
+     tracking. Overrides per-instance Tailwind utilities like
+     `uppercase tracking-[0.22em]` so every non-hero CTA on every
+     page renders with the same calm, premium typography.
+     Hero CTAs (.hero-cta-button) are intentionally exempt — their
+     editorial typography is locked by the hero copy spec. */
+  .cta-primary:not(.hero-cta-button),
+  .cta-secondary-dark:not(.hero-cta-button),
+  .cta-secondary-light:not(.hero-cta-button) {
+    text-transform: none !important;
+    letter-spacing: 0.005em !important;
+    font-weight: 500 !important;
+    font-size: 14.5px;
+    line-height: 1.2;
+  }
+
+  /* Reduced-motion: keep the depth (shadows, gradients, sheen at rest)
+     but disable lift, sweep, breathing, and pointer tilt — users get a
+     calm color/border shift only. */
+  @media (prefers-reduced-motion: reduce) {
+    .cta-primary,
+    .cta-secondary-dark,
+    .cta-secondary-light {
+      transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        color 200ms ease;
+      transform: none;
+    }
+    .cta-primary:hover,
+    .cta-secondary-dark:hover,
+    .cta-secondary-light:hover,
+    .cta-primary:active,
+    .cta-secondary-dark:active,
+    .cta-secondary-light:active {
+      transform: none;
+    }
+    .cta-primary::before,
+    .cta-secondary-dark::before,
+    .cta-secondary-light::before,
+    .cta-primary::after,
+    .cta-secondary-dark::after {
+      display: none;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     UNIFIED SOLID BUTTONS — site-wide in-section CTAs.
+     One class for every "solid" surface CTA outside the hero so
+     Studio, Multi-Day, Experiences strip, and the Mobile Sticky bar
+     all share IDENTICAL geometry, padding, hover lift and focus ring.
+
+     .btn-solid           base — pad, height, alignment, transitions
+     .btn-solid--teal     primary teal action (most contexts)
+     .btn-solid--gold     warm accent action (used sparingly — never
+                          for long copy; reserve for the Studio cap)
+     .btn-solid--outline  light-surface secondary (charcoal type, gold rim)
+
+     Usage: <Link className="btn-solid btn-solid--teal">Label <ArrowRight/></Link>
+     ───────────────────────────────────────────────────────────── */
+  .btn-solid {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    padding: 16px 28px;
+    min-height: 52px;
+    border-radius: 2px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+    text-transform: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    will-change: transform, box-shadow;
+    transition:
+      transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease;
+  }
+  .btn-solid svg {
+    transition: transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .btn-solid:hover svg,
+  .btn-solid:focus-visible svg {
+    transform: translateX(3px);
+  }
+  .btn-solid:focus-visible {
+    outline: none;
+  }
+
+  .btn-solid--teal {
+    background-color: var(--teal);
+    color: #ffffff;
+    /* Visible champagne hairline — was 35% (read as grey on small sizes).
+       Bumped to 60% with --gold-deep so the rim reads as gold, not beige. */
+    border-color: color-mix(in oklab, var(--gold-deep) 60%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--gold) 20%, transparent),
+      0 6px 16px -8px rgba(41, 91, 97, 0.45),
+      0 14px 30px -18px rgba(41, 91, 97, 0.35);
+  }
+  .btn-solid--teal:hover {
+    background-color: var(--teal-2);
+    transform: translate3d(0, -2px, 0);
+    border-color: var(--gold);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--gold) 45%, transparent),
+      0 10px 22px -10px rgba(41, 91, 97, 0.55),
+      0 22px 44px -22px rgba(201, 169, 106, 0.35);
+  }
+  .btn-solid--teal:active {
+    transform: translate3d(0, -1px, 0);
+    transition-duration: 160ms;
+  }
+  .btn-solid--teal:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--ivory),
+      0 0 0 4px var(--gold),
+      0 14px 30px -14px rgba(41, 91, 97, 0.55);
+  }
+
+  .btn-solid--gold {
+    background-color: var(--gold);
+    color: var(--charcoal-deep);
+    border-color: color-mix(in oklab, var(--gold) 80%, var(--charcoal-deep) 20%);
+    box-shadow:
+      0 8px 20px -10px rgba(201, 169, 106, 0.55),
+      0 18px 40px -22px rgba(201, 169, 106, 0.4);
+  }
+  .btn-solid--gold:hover {
+    background-color: var(--gold-soft);
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 12px 26px -12px rgba(201, 169, 106, 0.65),
+      0 24px 50px -24px rgba(201, 169, 106, 0.45);
+  }
+  .btn-solid--gold:active {
+    transform: translate3d(0, -1px, 0);
+    transition-duration: 160ms;
+  }
+  .btn-solid--gold:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--ivory),
+      0 0 0 4px var(--teal),
+      0 14px 30px -14px rgba(201, 169, 106, 0.5);
+  }
+
+  /* Light-surface secondary — charcoal type with a real champagne-gold
+     hairline. Hover lifts the rim to full --gold-deep and washes the
+     surface with a 5% gold tint so the accent feels alive but not loud. */
+  .btn-solid--outline {
+    background-color: transparent;
+    color: var(--charcoal-deep);
+    border-color: color-mix(in oklab, var(--gold-deep) 55%, transparent);
+  }
+  .btn-solid--outline:hover {
+    background-color: color-mix(in oklab, var(--gold) 6%, transparent);
+    color: var(--teal);
+    border-color: var(--gold-deep);
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 10px 22px -14px rgba(41, 91, 97, 0.25),
+      inset 0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent);
+  }
+  .btn-solid--outline:active {
+    transform: translate3d(0, -1px, 0);
+  }
+  .btn-solid--outline:focus-visible {
+    box-shadow:
+      0 0 0 2px var(--ivory),
+      0 0 0 4px var(--gold);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-solid,
+    .btn-solid:hover,
+    .btn-solid:active,
+    .btn-solid:focus-visible {
+      transform: none !important;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease !important;
+    }
+    .btn-solid svg {
+      transform: none !important;
+    }
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     .tour-card-link — unified affordance for the inline "open tour"
+     link sitting at the foot of every tour card on /experiences,
+     /day-tours and homepage signature lists. Teal label, gold tick
+     that grows under it, arrow that glides — all tied to the parent
+     .group hover so it lights up as a single, premium card response.
+     ───────────────────────────────────────────────────────────── */
+  .tour-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--teal);
+    letter-spacing: 0.005em;
+    transition: color 220ms ease, gap 260ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .tour-card-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 18px;
+    background: var(--gold);
+    transition: width 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .group:hover .tour-card-link,
+  .tour-card-link:hover,
+  .tour-card-link:focus-visible {
+    color: color-mix(in oklab, var(--teal) 80%, var(--charcoal-deep) 20%);
+    gap: 0.75rem;
+  }
+  .group:hover .tour-card-link::after,
+  .tour-card-link:hover::after,
+  .tour-card-link:focus-visible::after,
+  .group:active .tour-card-link::after,
+  .tour-card-link:active::after {
+    width: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tour-card-link,
+    .tour-card-link::after {
+      transition: color 200ms ease !important;
+    }
+  }
+}
+
+/* Front-loaded opacity curve: text reaches ~98% opacity at 55% of the
+   timeline so it never lingers in low-contrast intermediate frames against
+   bright hero regions on mobile. The remaining 45% is a quiet positional
+   settle (translateY easing to 0) — keeps the editorial cadence intact
+   while eliminating any sub-AAA legibility window during the fade. */
+@keyframes heroFade {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  35% {
+    opacity: 0.85;
+    transform: translateY(6px);
+  }
+  55% {
+    opacity: 0.98;
+    transform: translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero CTA arrow — discreet pulse-shimmer that loops on the trailing
+   gold arrow of the primary CTA, drawing attention without movement
+   on the button itself. Pure opacity + filter, GPU-friendly, paused
+   under prefers-reduced-motion. */
+@keyframes heroArrowPulse {
+  0%, 100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 0 transparent);
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px color-mix(in oklab, var(--gold) 65%, transparent));
+    transform: translateX(2px);
+  }
+}
+.hero-cta-arrow-pulse {
+  animation: heroArrowPulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: 1.6s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cta-arrow-pulse { animation: none !important; }
+}
+
+/* Global lucide icon emphasis — slightly heavier stroke and fuller
+   default size so the system feels less timid. Per-call sizing via
+   `size={n}` still wins (lucide sets width/height inline). */
+svg.lucide {
+  stroke-width: 2.1;
+}
+
+/* Hero motion neutralised (Patch 1, brand guardrails — no parallax,
+   no autoplay drift). Keyframes kept as no-ops so existing
+   `animate-[heroZoom...]` / `animate-[heroDrift...]` class refs in
+   route files keep parsing until the per-page refactor (Patch 2)
+   removes them from JSX. The image now stays perfectly still. */
+@keyframes heroZoom {
+  from { transform: none; }
+  to { transform: none; }
+}
+@keyframes heroDrift {
+  0%, 50%, 100% { transform: none; }
+}
+
+@keyframes headerFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes siteRevealIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes siteRevealStaggerIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes siteSectionFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Reveal-on-scroll utility (IntersectionObserver toggles .is-visible) */
+/* Soft, slow, consistent — sections lift gently into place */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: siteRevealIn 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Stagger child — opt-in reveal for individual items inside a parent.
+   Slightly softer lift than .reveal so cards feel like they "float" up
+   one after another in a calm, consistent rhythm. */
+.reveal-stagger {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-stagger.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  animation: siteRevealStaggerIn 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@media (max-width: 767.98px) {
+  html.scroll-debug-mobile-reveals-off .reveal,
+  html.scroll-debug-mobile-reveals-off .reveal-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* Layered lift — keep the reveal transform and the hover transform on
+   different elements so they never fight. The outer node (.reveal /
+   .reveal-stagger) owns the entrance transform + opacity. The inner
+   .lift-layer owns the hover transform + shadow. No double transforms,
+   no jumpy motion if a user hovers mid-reveal. */
+.lift-layer,
+.lift-layer-sm {
+  transform: translateZ(0);
+  transition:
+    transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 600ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 500ms ease;
+  will-change: transform, box-shadow;
+}
+.group:hover .lift-layer,
+.lift-layer:hover {
+  transform: translate3d(0, -8px, 0);
+}
+.group:hover .lift-layer-sm,
+.lift-layer-sm:hover {
+  transform: translate3d(0, -6px, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift-layer,
+  .lift-layer-sm,
+  .group:hover .lift-layer,
+  .group:hover .lift-layer-sm {
+    transform: none !important;
+    transition:
+      box-shadow 300ms ease,
+      border-color 300ms ease !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   HOMEPAGE MOTION — `[data-motion]` / `.motion-in`.
+
+   Single source of truth for visible scroll motion on the
+   homepage. Driven by `src/lib/home-motion.ts`.
+
+   Safety contract:
+     • Before JS boots, content is fully visible (no rule below
+       fires until `html.motion-ready` is added).
+     • Once `html.motion-ready` is set, untriggered elements
+       fade up from translateY(22px); triggered elements
+       (`.motion-in`) settle to translateY(0).
+     • `prefers-reduced-motion: reduce` disables the hidden
+       state entirely so users see content immediately.
+
+   Production values are intentionally clearly visible:
+     • translateY 22px on cards/headings
+     • duration 620ms with a soft, premium easing curve
+   ───────────────────────────────────────────────────────────── */
+html.motion-ready [data-motion] {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+html.motion-ready [data-motion].motion-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional per-element delay via `style="--motion-delay:120ms"` or
+   `data-motion-delay="120"` (consumed by component code). */
+html.motion-ready [data-motion][data-motion-delay] {
+  transition-delay: calc(var(--motion-delay, 0ms));
+}
+
+/* Variants — all share the same duration/easing, only the
+   start transform differs. Default (no variant) = fade-up. */
+html.motion-ready [data-motion="fade"] {
+  transform: none;
+}
+html.motion-ready [data-motion="fade-up"] {
+  transform: translateY(22px);
+}
+html.motion-ready [data-motion="fade-up-sm"] {
+  transform: translateY(14px);
+}
+html.motion-ready [data-motion].motion-in {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready [data-motion],
+  html.motion-ready [data-motion].motion-in {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   EDITORIAL CARD — unified premium hover for every card on the
+   homepage (decision cards, beyond-a-day cards, occasions cards,
+   editorial tiles). Implements the brief's "cards must feel alive"
+   contract with a single class:
+     • card lifts to scale 1.02 + soft shadow
+     • inner image (data-card-image) zooms to 1.05
+     • text remains stable (no transform on text)
+     • 240ms smooth easing, both directions
+   Pair with `group` + a child `<img data-card-image>` to wire up
+   the photographic zoom. Falls back gracefully on touch (no hover).
+   ───────────────────────────────────────────────────────────── */
+.editorial-card {
+  position: relative;
+  transition:
+    transform 240ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 240ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 240ms ease;
+  will-change: transform, box-shadow;
+  box-shadow: 0 1px 2px -1px rgba(46, 46, 46, 0.06);
+}
+.editorial-card:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  box-shadow: 0 22px 50px -24px rgba(46, 46, 46, 0.22);
+}
+.editorial-card [data-card-image] {
+  transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+.editorial-card:hover [data-card-image] {
+  transform: scale(1.05);
+}
+
+@media (hover: none) {
+  .editorial-card:hover {
+    transform: none;
+    box-shadow: 0 1px 2px -1px rgba(46, 46, 46, 0.06);
+  }
+  .editorial-card:hover [data-card-image] {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-card,
+  .editorial-card:hover {
+    transform: none !important;
+    transition: box-shadow 200ms ease, border-color 200ms ease !important;
+  }
+  .editorial-card [data-card-image],
+  .editorial-card:hover [data-card-image] {
+    transform: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   .decision-scene — cinematic full-bleed decision card
+   Same interaction grammar as .editorial-card (1.03 lift, image
+   zoom, smooth easing) but tuned darker + deeper for immersive
+   photographic surfaces. Image moves slightly on hover; shadow
+   becomes atmospheric rather than UI-flat.
+   ───────────────────────────────────────────────────────────── */
+.decision-scene {
+  transition:
+    transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform, box-shadow;
+  box-shadow:
+    0 1px 2px -1px rgba(20, 20, 20, 0.18),
+    0 18px 36px -22px rgba(20, 20, 20, 0.35);
+}
+.decision-scene:hover {
+  transform: translate3d(0, -3px, 0) scale(1.03);
+  box-shadow:
+    0 6px 14px -6px rgba(20, 20, 20, 0.32),
+    0 38px 70px -28px rgba(20, 20, 20, 0.55);
+}
+.decision-scene [data-card-image] {
+  transform-origin: 50% 55%;
+}
+.decision-scene:hover [data-card-image] {
+  transform: scale(1.06) translateY(-4px);
+}
+@media (hover: none) {
+  .decision-scene:hover {
+    transform: none;
+  }
+  .decision-scene:active {
+    transform: scale(1.01);
+    transition-duration: 180ms;
+  }
+  .decision-scene:hover [data-card-image] {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .decision-scene,
+  .decision-scene:hover {
+    transform: none !important;
+    transition: box-shadow 200ms ease !important;
+  }
+  .decision-scene [data-card-image],
+  .decision-scene:hover [data-card-image] {
+    transform: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   .cta-doorway — premium CTA whose gold underline animates from
+   a 28px tick to the full label width on:
+     • hover (mouse)
+     • focus-visible (keyboard)
+     • active (touch hold / press) — critical on mobile where
+       hover is unavailable
+   The label color also shifts to gold on activation, so the
+   "doorway opening" reads even without animation.
+   Pair with `group` on the parent <Link> so the whole card is
+   the activation surface (full tap target preserved).
+   ───────────────────────────────────────────────────────────── */
+.cta-doorway__label {
+  position: relative;
+  isolation: isolate;
+}
+.cta-doorway__label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 28px;
+  background: var(--gold);
+  transition:
+    width 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 220ms ease;
+  will-change: width;
+}
+/* All three trigger states extend the underline. */
+.group:hover .cta-doorway__label::after,
+.group:focus-visible .cta-doorway__label::after,
+.group:active .cta-doorway__label::after,
+.cta-doorway:hover .cta-doorway__label::after,
+.cta-doorway:focus-visible .cta-doorway__label::after,
+.cta-doorway:active .cta-doorway__label::after {
+  width: 100%;
+}
+/* Touch-hold gets a slightly slower bloom so it reads as
+   intentional (not a UI flash). */
+.group:active .cta-doorway__label::after,
+.cta-doorway:active .cta-doorway__label::after {
+  transition-duration: 240ms;
+  background: var(--gold-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-doorway__label::after {
+    transition: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   .btn-glow / .link-soft — universal premium hover/focus/active
+   treatment for surfaced buttons and inline links that aren't
+   already styled by the .cta-primary / .cta-secondary system or
+   the .editorial-card / .decision-scene card systems.
+
+   Goals:
+     • soft -1 to -2px lift
+     • refined gold/teal halo via box-shadow
+     • visible on hover (mouse), focus-visible (keyboard), AND
+       active (touch hold) — full mobile parity
+     • respects prefers-reduced-motion (color shift only)
+   ───────────────────────────────────────────────────────────── */
+.btn-glow {
+  transition:
+    transform 260ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease;
+  will-change: transform, box-shadow;
+}
+.btn-glow:hover,
+.btn-glow:focus-visible {
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    0 12px 28px -14px color-mix(in oklab, var(--teal) 55%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--gold) 35%, transparent);
+}
+.btn-glow:focus-visible {
+  outline: none;
+  box-shadow:
+    0 12px 28px -14px color-mix(in oklab, var(--teal) 55%, transparent),
+    0 0 0 2px color-mix(in oklab, var(--gold) 70%, transparent);
+}
+.btn-glow:active {
+  transform: translate3d(0, -1px, 0);
+  box-shadow:
+    0 6px 14px -8px color-mix(in oklab, var(--teal) 60%, transparent),
+    0 0 0 1px color-mix(in oklab, var(--gold) 50%, transparent);
+  transition-duration: 180ms;
+}
+
+/* Inline link — soft underline grow + warm color shift. */
+.link-soft {
+  position: relative;
+  color: var(--teal);
+  text-decoration: none;
+  transition: color 220ms ease;
+}
+.link-soft::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -2px;
+  height: 1px;
+  background: var(--gold);
+  transition:
+    right 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 220ms ease;
+}
+.link-soft:hover,
+.link-soft:focus-visible,
+.link-soft:active {
+  color: color-mix(in oklab, var(--teal) 80%, var(--charcoal-deep) 20%);
+  outline: none;
+}
+.link-soft:hover::after,
+.link-soft:focus-visible::after,
+.link-soft:active::after {
+  right: 0;
+}
+.link-soft:active::after {
+  background: var(--gold-soft);
+}
+
+/* Persistent variant — keeps a soft underline at rest so the link
+   stays discoverable when nested inside dark or atmospheric copy.
+   Hover/focus/active still trigger the gold bloom + color shift. */
+.link-soft--persistent::after {
+  right: 0;
+  background: color-mix(in oklab, var(--gold) 55%, transparent);
+}
+.link-soft--persistent:hover::after,
+.link-soft--persistent:focus-visible::after,
+.link-soft--persistent:active::after {
+  background: var(--gold);
+}
+
+/* Soft gold focus halo on existing system CTAs for keyboard /
+   external-keyboard parity. Transform/shadow systems already own
+   the rest of the interaction. */
+.cta-primary:focus-visible,
+.cta-secondary-dark:focus-visible,
+.cta-secondary-light:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--gold) 70%, transparent),
+    0 14px 30px -12px color-mix(in oklab, var(--teal) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow,
+  .btn-glow:hover,
+  .btn-glow:focus-visible,
+  .btn-glow:active {
+    transform: none !important;
+    transition:
+      box-shadow 200ms ease,
+      background-color 200ms ease,
+      color 200ms ease,
+      border-color 200ms ease !important;
+  }
+  .link-soft::after {
+    transition: background-color 200ms ease !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-[heroFade"],
+  [class*="animate-[heroZoom"],
+  [class*="animate-[headerFade"],
+  [class*="animate-[softFadeIn"] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal,
+  .reveal-stagger {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================================================
+   Brand logo crispness — HiDPI-tuned, halo-free
+   -------------------------------------------------------------------------
+   Goal: improve perceived edge clarity on 2x/3x displays without producing
+   a visible glow, outline, or "embossed" lift. We removed the previous
+   drop-shadow stack — those shadows technically sharpened against the
+   surface but, at certain zoom levels and DPRs, bled outside the glyph and
+   read as a halo. The new recipe leans on three halo-free levers:
+
+   1. image-rendering: high-quality      — explicit hint to the browser to
+      use the best resampler (crisp-edges/pixelated would do the opposite
+      and is correctly avoided).
+   2. transform: translateZ(0) + isolation: isolate
+                                         — promote to its own compositor
+      layer so the image is rasterized once at device-pixel resolution,
+      not re-resampled per repaint.
+   3. A neutral filter() chain (contrast ≤ 1.03, saturate 1.0)
+                                         — forces the GPU compositor path
+      on browsers that otherwise fall back to a CPU resampler for plain
+      <img>. Contrast nudge stays below the ~2.0 ΔE perceptual threshold
+      so the approved hex of the artwork is preserved.
+
+   Critically, NO drop-shadow / NO blur / NO outline. Halo spill is
+   eliminated by construction.
+   ========================================================================= */
+.logo-mark {
+  /* `high-quality` is the modern hint for HiDPI resampling; `auto` is the
+     fallback for engines that don't recognize it. Stacked declarations are
+     valid CSS — the last understood value wins per browser. */
+  image-rendering: auto;
+  image-rendering: -webkit-optimize-contrast; /* Safari ≤ 16 */
+  image-rendering: high-quality; /* Chrome 105+, modern */
+
+  /* Pin to its own compositor layer at integer device pixels. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  isolation: isolate;
+
+  /* Stop sub-pixel drift on parents that animate. */
+  -webkit-font-smoothing: antialiased;
+
+  /* Hint, not a promise — only flag the property that actually changes
+     between themes (filter), not transform, to avoid permanent layer
+     promotion costs. */
+  will-change: filter;
+}
+
+/* Teal-on-ivory (Navbar header). Recipe + scale live in tokens so they
+   can be retuned globally without touching this rule. The transform
+   merges with the GPU-layer translateZ(0) from .logo-mark — both compose
+   into a single matrix3d, no extra layer cost. transform-origin is set
+   to `left center` so the logo grows/shrinks against its leading edge,
+   keeping it visually anchored to the container's left gutter. */
+.logo-mark--teal-on-ivory {
+  filter: var(--logo-filter-teal-on-ivory);
+  transform: translateZ(0) scale(var(--logo-scale-teal-on-ivory));
+  transform-origin: left center;
+}
+
+/* Gold-on-charcoal (Footer over --charcoal-deep). Same pattern; the
+   scale token defaults to 0.95 to compensate for the gold mark's
+   optical bloom on the dark surface so its stroke mass visually
+   matches the teal mark on white. */
+.logo-mark--gold-on-charcoal {
+  filter: var(--logo-filter-gold-on-charcoal);
+  transform: translateZ(0) scale(var(--logo-scale-gold-on-charcoal));
+  transform-origin: left center;
+}
+
+/* Reduced-motion / low-power: surrender the compositor layer and the
+   filter so the browser uses the cheapest CPU path. Optical scale stays
+   — it's typography correction, not motion. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark {
+    will-change: auto;
+    isolation: auto;
+  }
+  .logo-mark--teal-on-ivory {
+    transform: scale(var(--logo-scale-teal-on-ivory));
+  }
+  .logo-mark--gold-on-charcoal {
+    transform: scale(var(--logo-scale-gold-on-charcoal));
+  }
+  .logo-mark--teal-on-ivory,
+  .logo-mark--gold-on-charcoal {
+    filter: none;
+  }
+
+  /* ─────────────────────────────────────────────────────────────
+     EDITORIAL DESIGN SYSTEM v2 — opt-in utility set.
+     Use these on new components and during refactors. They sit
+     alongside the legacy .btn-* / .card-* classes; nothing existing
+     is overridden.
+     ───────────────────────────────────────────────────────────── */
+  .surface-warm {
+    background-color: var(--ivory-warm);
+    color: var(--ink);
+  }
+  .surface-card {
+    background-color: var(--surface-warm);
+    color: var(--ink);
+    border: 1px solid rgba(20, 21, 24, 0.06);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
+  }
+  .surface-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(var(--motion-lift));
+  }
+  .surface-muted {
+    background-color: var(--surface-muted);
+    color: var(--ink);
+  }
+  .surface-stone {
+    background-color: var(--stone);
+    color: var(--ink);
+  }
+  .ink-text { color: var(--ink); }
+  .ink-soft { color: var(--ink-soft); }
+
+  /* Editorial button family — Ink primary, Stone-bordered secondary,
+     text-link tertiary. Always use these in pairs of two max per hero. */
+  .btn-editorial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border-radius: var(--radius-card);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-base),
+      color var(--transition-base),
+      border-color var(--transition-base),
+      transform var(--transition-fast),
+      box-shadow var(--transition-base);
+  }
+  .btn-editorial:hover {
+    transform: translateY(var(--motion-lift));
+  }
+  .btn-editorial:focus-visible {
+    outline: 2px solid var(--accent-sea);
+    outline-offset: 3px;
+  }
+  .btn-editorial-primary {
+    background-color: var(--ink);
+    color: var(--ivory-warm);
+  }
+  .btn-editorial-primary:hover {
+    background-color: #000;
+    box-shadow: var(--shadow-hover);
+  }
+  .btn-editorial-secondary {
+    background-color: transparent;
+    color: var(--ink);
+    border-color: var(--stone-line);
+  }
+  .btn-editorial-secondary:hover {
+    border-color: var(--ink);
+    background-color: var(--surface-muted);
+  }
+  .btn-editorial-tertiary {
+    padding: 8px 0;
+    background: transparent;
+    color: var(--ink);
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    border-radius: 0;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .btn-editorial-tertiary:hover {
+    color: var(--accent-sea);
+  }
+
+  /* Image overlays — only when text sits on top, never full darken. */
+  .image-overlay-editorial {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 21, 24, 0.08) 0%,
+      rgba(20, 21, 24, 0.42) 100%
+    );
+  }
+  .image-overlay-editorial--soft {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 21, 24, 0) 40%,
+      rgba(20, 21, 24, 0.32) 100%
+    );
+  }
+
+  /* Hover image zoom helper — clamp to brand-allowed 1.02–1.04. */
+  .img-hover-zoom { overflow: hidden; }
+  .img-hover-zoom > img,
+  .img-hover-zoom > picture > img {
+    transition: transform var(--transition-slow);
+  }
+  .img-hover-zoom:hover > img,
+  .img-hover-zoom:hover > picture > img {
+    transform: scale(var(--motion-image-zoom));
+  }
+
+  /* Section rhythm tied to the new spacing scale. Use on <section>
+     wrappers when refactoring; legacy .section-y stays untouched. */
+  .section-editorial {
+    padding-top: var(--section-gap-mobile);
+    padding-bottom: var(--section-gap-mobile);
+  }
+  @media (min-width: 768px) {
+    .section-editorial {
+      padding-top: var(--section-gap-desktop);
+      padding-bottom: var(--section-gap-desktop);
+    }
+  }
+
+  /* Editorial focus ring — Sea accent on any element. */
+  .focus-ring-editorial:focus-visible {
+    outline: 2px solid var(--accent-sea);
+    outline-offset: 3px;
+  }
+
+  /* Editorial accent helpers — for badges, tags, active states. */
+  .accent-wine  { color: var(--accent-wine); }
+  .accent-sea   { color: var(--accent-sea); }
+  .accent-olive { color: var(--accent-olive); }
+  .accent-gold  { color: var(--accent-gold); }
+  .bg-accent-wine  { background-color: var(--accent-wine);  color: var(--ivory-warm); }
+  .bg-accent-sea   { background-color: var(--accent-sea);   color: var(--ivory-warm); }
+  .bg-accent-olive { background-color: var(--accent-olive); color: var(--ivory-warm); }
+
+  /* Strategic keyword emphasis — applied ONLY to intended phrases
+     ("local knowledge", "your rhythm", "effortless", "real time", etc.).
+     Visible emphasis: semibold + italic + gentle gold underline that
+     animates in on parent reveal. Color stays at --charcoal so the
+     surrounding body copy can sit one step softer without losing the
+     keyword. Works on light surfaces (ivory/sand/white). */
+  .kw {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--charcoal);
+    background-image: linear-gradient(to right, var(--gold) 0%, var(--gold) 100%);
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    padding-bottom: 1px;
+  }
+  /* On dark surfaces (charcoal/teal hero, dark cards), keep the keyword
+     legible by inheriting the parent's light foreground instead of
+     forcing --charcoal. Opt-in via .on-dark on an ancestor. */
+  .on-dark .kw {
+    color: inherit;
+  }
+  .kw-strong {
+    font-weight: 700;
+    color: var(--charcoal);
+  }
+
+  /* Animated gold rule — thin divider that draws from left to right
+     when its parent enters the viewport via .reveal/.reveal-stagger.
+     Pure CSS, ≤220ms, respects reduced-motion via the global rules. */
+  .gold-rule {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background-color: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1) 120ms;
+  }
+  .reveal.is-visible .gold-rule,
+  .reveal-stagger.is-visible .gold-rule,
+  .is-visible > .gold-rule {
+    transform: scaleX(1);
+  }
+
+  /* Chapter divider — small champagne-gold dot flanked by thin gold rules.
+     Used between major homepage chapters to add elegant separation without
+     a heavy border. Pure decoration; aria-hidden in JSX. Gold-deep for the
+     dot keeps it visible on ivory; rules fade to transparent on either
+     side so the mark reads as a punctuation, not a banner. */
+  .chapter-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+  }
+  .chapter-divider::before,
+  .chapter-divider::after {
+    content: "";
+    flex: 1 1 auto;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in oklab, var(--gold-deep) 70%, transparent) 50%,
+      transparent 100%
+    );
+  }
+  .chapter-divider > .dot {
+    flex: 0 0 auto;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--gold-deep);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold) 18%, transparent);
+  }
+  /* Reveal-aware draw-in: rules expand from the centre when the parent
+     .reveal/.reveal-stagger turns visible. Pure transform → no layout
+     shift. Reduced-motion is handled by the global reveal rules. */
+  .chapter-divider::before,
+  .chapter-divider::after {
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 600ms cubic-bezier(0.22, 0.61, 0.36, 1) 80ms;
+  }
+  .reveal.is-visible .chapter-divider::before,
+  .reveal.is-visible .chapter-divider::after,
+  .reveal-stagger.is-visible .chapter-divider::before,
+  .reveal-stagger.is-visible .chapter-divider::after,
+  .is-visible > .chapter-divider::before,
+  .is-visible > .chapter-divider::after {
+    transform: scaleX(1);
+  }
+
+  /* "Live" pulse dot — paired with eyebrow text in the Builder section.
+     Single soft pulse, kept subtle so it doesn't read as a notification. */
+  .live-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 9999px;
+    background: var(--gold);
+  }
+  .live-dot::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 9999px;
+    background: var(--gold);
+    opacity: 0.35;
+    animation: live-dot-pulse 2200ms cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+  @keyframes live-dot-pulse {
+    0%   { transform: scale(0.6); opacity: 0.45; }
+    70%  { transform: scale(1.8); opacity: 0; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .live-dot::after { animation: none; }
+  }
+}
+
+
+/* ───────────────────────────────────────────────────────────────────
+   HOME-ENERGY motion layer (homepage only)
+   Scoped under .home-energy so site-wide guardrails stay intact on
+   every other route. The whole layer is disabled when the user
+   prefers reduced motion. Tokens stay the same — only motion changes.
+   ─────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Parallax — driven by --parallax-y written from JS via rAF on scroll.
+     translate3d for compositor; will-change keeps the GPU layer warm. */
+  .home-energy .he-parallax {
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+    will-change: transform;
+    transition: none;
+  }
+  /* Subtle headline drift — counter-direction so it feels like depth. */
+  .home-energy .he-parallax-counter {
+    transform: translate3d(0, calc(var(--parallax-y, 0px) * -0.35), 0);
+    will-change: transform;
+  }
+
+  /* Sheen sweep on primary CTAs — short, gold, ≤700ms, only on hover.
+     Uses a clipped pseudo so it never bleeds outside the button. */
+  .home-energy .he-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .home-energy .he-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 25%,
+      rgba(250, 248, 243, 0.6) 50%,
+      transparent 75%
+    );
+    transform: translateX(-130%);
+    transition: transform 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    z-index: 1;
+  }
+  .home-energy .he-sheen:hover::after,
+  .home-energy .he-sheen:focus-visible::after {
+    transform: translateX(130%);
+  }
+  /* Keep the button label above the sheen pseudo. */
+  .home-energy .he-sheen > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Soft gold glow on hover — premium, not neon. Bumped softly. */
+  .home-energy .he-glow {
+    transition:
+      transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      background-color 280ms ease;
+  }
+  .home-energy .he-glow:hover,
+  .home-energy .he-glow:focus-visible {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 36px -16px rgba(41, 91, 97, 0.55),
+      0 0 0 1px rgba(201, 169, 106, 0.35);
+  }
+
+  /* Card lift with a touch more travel + scale. Still calm, still ≤350ms. */
+  .home-energy .he-card-lift {
+    transition:
+      transform 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 360ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 280ms ease;
+  }
+  .home-energy .he-card-lift:hover,
+  .home-energy .he-card-lift:focus-within {
+    transform: translateY(-3px) scale(1.005);
+    box-shadow: 0 18px 40px -22px rgba(46, 46, 46, 0.28);
+  }
+
+  /* Sequenced reveal — image then text. Used on the Proposals/
+     Celebrations/Corporate articles. The article gets .he-seq, its
+     children pick up nth-child delays automatically.
+     Children animate from 14px down + 0 opacity over ~420ms. */
+  .home-energy .he-seq > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-seq.is-visible > *:nth-child(1) { transition-delay:   0ms; }
+  .home-energy .he-seq.is-visible > *:nth-child(2) { transition-delay: 180ms; }
+  .home-energy .he-seq.is-visible > *:nth-child(3) { transition-delay: 320ms; }
+  .home-energy .he-seq.is-visible > * {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Image gentle scale on scroll — lighter than hover zoom, runs once
+     when the parent reveals. Pairs with existing reveal-stagger. */
+  .home-energy .he-image-rise img {
+    transform: scale(1.04);
+    transition: transform 1100ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-image-rise.is-visible img,
+  .home-energy .is-visible .he-image-rise img {
+    transform: scale(1);
+  }
+
+  /* ── Premium image animations ──────────────────────────────────
+     1) Cinematic clip-path reveal — image is masked from below and
+        slides into view as the block enters. Pairs with .he-image-rise.
+     2) Slow Ken Burns drift — gentle, continuous motion that never
+        loops aggressively. Disabled on hover so the user-initiated
+        zoom can take over, and disabled on prefers-reduced-motion.
+     3) Subtle 3D tilt on hover (desktop pointer only). Mobile users
+        keep the calmer Ken Burns + scale.                              */
+  .home-energy .he-image-cinema {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000, #000);
+    clip-path: inset(12% 0 0 0);
+    transition: clip-path 1200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-image-cinema.is-visible,
+  .home-energy .is-visible .he-image-cinema {
+    clip-path: inset(0 0 0 0);
+  }
+
+  @keyframes heKenBurns {
+    0%   { transform: scale(1.00) translate3d(0, 0, 0); }
+    50%  { transform: scale(1.06) translate3d(-1.2%, -0.8%, 0); }
+    100% { transform: scale(1.00) translate3d(0, 0, 0); }
+  }
+  .home-energy .he-image-cinema img {
+    will-change: transform;
+    animation: heKenBurns 18s ease-in-out infinite;
+  }
+  .home-energy .he-image-cinema:hover img,
+  .home-energy .he-image-cinema:focus-within img {
+    animation-play-state: paused;
+  }
+
+  /* Light 3D tilt — pointer/desktop only. Uses a CSS variable that the
+     JS handler updates so it stays in sync with the cursor without
+     forcing a re-render. The tilt amount is intentionally small (max
+     ±2.5deg) to stay editorial, never gimmicky. */
+  .home-energy .he-tilt {
+    transform-style: preserve-3d;
+    perspective: 900px;
+    transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .home-energy .he-tilt:hover {
+      transform:
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        translateY(-3px);
+    }
+  }
+
+  /* Map "live" route emphasis — slightly stronger pulse on the gold dot
+     when scoped to home-energy (Builder section). */
+  .home-energy .live-dot::after {
+    animation-duration: 1700ms;
+  }
+
+  /* ── Wave 2 utilities — visual tension, hierarchy, conversion energy.
+     All scoped under .home-energy. Reduced-motion disables motion only,
+     never colour/typography. ─────────────────────────────────────── */
+
+  /* ── Eyebrow bar — CANONICAL section eyebrow ─────────────────
+     Single source of truth across the site. Used at the top of
+     every section intro to anchor hierarchy without adding chrome.
+
+     Visual contract (must stay identical site-wide):
+       • Inter, 11px, 700, tracking 0.28em, uppercase
+       • color: --charcoal           (label reads as primary, not soft)
+       • gap: 14px between rule, optional icon, and label
+       • leading rule: 1.5px tall, --gold-deep (was --gold — too pale on ivory)
+       • inline icon: --gold-deep, 12px, vertically centered
+       • optional trailing rule (.flank) for centered titles (FAQ-style)
+
+     Motion: only the leading rule width animation is scoped to
+     .home-energy (draws 0 → 32px on reveal). Color, weight, spacing
+     are global so non-homepage routes look identical at rest. */
+  .he-eyebrow-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .he-eyebrow-bar::before {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 1.5px;
+    background: var(--gold-deep);
+    flex-shrink: 0;
+  }
+  /* Lucide / inline SVG icons inside the eyebrow always render as
+     gold-deep micro-detail at 12px, vertically centered. Prevents
+     ad-hoc text-[color:...] overrides at the call site. */
+  .he-eyebrow-bar > svg {
+    width: 14px;
+    height: 14px;
+    color: var(--gold);
+    stroke-width: 2.25;
+    flex-shrink: 0;
+  }
+  /* Optional flanking rule (matches the older .eyebrow style for
+     centered titles like FAQ). Add `flank` modifier on the span. */
+  .he-eyebrow-bar.flank::after {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 1.5px;
+    background: var(--gold-deep);
+    flex-shrink: 0;
+  }
+
+  /* Homepage-only motion override — the leading rule draws in on
+     reveal. Identical end state to the global rule, so no visual
+     drift between routes once the animation completes. */
+  .home-energy .he-eyebrow-bar::before {
+    width: 0;
+    transition: width 720ms cubic-bezier(0.22, 0.61, 0.36, 1) 80ms;
+  }
+  .home-energy .reveal-stagger.is-visible .he-eyebrow-bar::before,
+  .home-energy .is-visible .he-eyebrow-bar::before,
+  .home-energy .he-eyebrow-bar.is-visible::before {
+    width: 32px;
+  }
+
+  /* Section top rule — a 1px gold rule pinned to the section's top.
+     Reads as a quiet editorial "page break" between sections so each
+     one feels distinct without changing background colours. */
+  .home-energy .he-section-rule {
+    position: relative;
+  }
+  .home-energy .he-section-rule::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--gold-warm, var(--gold)) 50%,
+      transparent 100%
+    );
+    /* +~15% visibility — warmer gold, slightly higher opacity, longer rule. */
+    opacity: 0.7;
+    transition: width 680ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-section-rule.is-visible::before,
+  .home-energy .is-visible .he-section-rule::before {
+    width: min(140px, 28%);
+  }
+  html.motion-visible-test .home-energy .he-section-rule::before,
+  html.motion-visible-test .home-energy .he-trust-rule::before,
+  html.motion-visible-test .home-energy .gold-rule {
+    transition-duration: 800ms;
+  }
+
+  /* Stagger cadence — sharper than the calm site-wide rhythm. Up to 6
+     children get sequential delays so cards land with rhythm, not a
+     single dump. Pairs with `.reveal-stagger` on each child. */
+  .home-energy .he-stagger > .reveal-stagger:nth-child(1) { transition-delay:   0ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(2) { transition-delay:  90ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(3) { transition-delay: 180ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(4) { transition-delay: 270ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(5) { transition-delay: 360ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(6) { transition-delay: 450ms !important; }
+
+  /* Editorial number block — for the "01–05" markers in Why YES. Larger,
+     mixed serif/uppercase, with a quiet gold underline on hover. */
+  .home-energy .he-num {
+    font-family: var(--font-serif);
+    font-weight: 350;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--gold);
+    display: inline-block;
+    position: relative;
+  }
+  .home-energy .he-num::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+    transform: scaleX(0.5);
+    transform-origin: left;
+    transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
+                opacity 320ms ease;
+  }
+  .home-energy .he-card-lift:hover .he-num::after,
+  .home-energy .he-card-lift:focus-within .he-num::after {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+
+  /* Pull-quote with sand wash — used inside Why YES cards. Replaces the
+     plain border-l with a soft warm panel + the gold rule, so the
+     "highlighted phrase" actually reads as highlighted. */
+  .home-energy .he-pull {
+    position: relative;
+    background: color-mix(in oklab, var(--sand) 75%, transparent);
+    border-left: 2px solid var(--gold);
+    padding: 14px 16px 14px 18px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  /* Section CTA shift — slightly stronger arrow nudge + label glow on
+     hover for in-section CTAs (Why YES, Multi-day, Builder). */
+  .home-energy .he-cta-shift {
+    transition:
+      transform 280ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      letter-spacing 280ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-cta-shift:hover,
+  .home-energy .he-cta-shift:focus-visible {
+    letter-spacing: 0.2em;
+    box-shadow:
+      0 18px 40px -18px rgba(41, 91, 97, 0.55),
+      0 0 0 1px rgba(201, 169, 106, 0.4);
+  }
+  html.motion-visible-test .home-energy .he-sheen:hover svg,
+  html.motion-visible-test .home-energy .he-sheen:focus-visible svg {
+    transform: translateX(8px);
+  }
+
+  /* Distinct accent for each Group/Celebration eyebrow dot — creates
+     clear hierarchy across the three articles without colour-coding
+     full surfaces (which would break the warm-neutral guardrail). */
+  .home-energy .he-accent-gold { color: var(--gold); }
+  .home-energy .he-accent-teal { color: var(--teal-2); }
+  .home-energy .he-accent-ink  { color: var(--charcoal); }
+
+  /* Trust strip refined band — single horizontal row at desktop, two
+     stacked rows at mobile, with a faint gold rule above. */
+  .home-energy .he-trust-rule {
+    position: relative;
+  }
+  .home-energy .he-trust-rule::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-warm, var(--gold)) 50%, transparent);
+    opacity: 0.65;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .home-energy .he-trust-rule.is-visible::before,
+  .home-energy .is-visible .he-trust-rule::before {
+    transform: translateX(-50%) scaleX(1);
+  }
+  .home-energy .he-trust-star {
+    opacity: 0;
+    transform: translateY(6px) scale(0.86);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-energy .is-visible .he-trust-star {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .home-energy .is-visible .he-trust-star:nth-child(2) { transition-delay: 90ms; }
+  .home-energy .is-visible .he-trust-star:nth-child(3) { transition-delay: 180ms; }
+  .home-energy .is-visible .he-trust-star:nth-child(4) { transition-delay: 270ms; }
+  .home-energy .is-visible .he-trust-star:nth-child(5) { transition-delay: 360ms; }
+
+  /* Final CTA decorative gold rules around the eyebrow — same anatomy
+     as the hero brand line, in muted scale. */
+  .home-energy .he-rule-flank {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .home-energy .he-rule-flank::before,
+  .home-energy .he-rule-flank::after {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+
+  /* ── Homepage motion visibility tuning ─────────────────────────
+     Production homepage motion is deliberately more readable than the
+     site-wide default: 16–18px lift, ~520ms, visible card stagger.
+     The separate `?motion-visible-test=1` flag exaggerates these values
+     for QA only and never changes copy, layout, or scroll behaviour. */
+  @keyframes homeRevealIn {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes homeVisibleTestRevealIn {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  .home-energy .reveal {
+    transform: translateY(18px);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-energy .reveal.is-visible {
+    transform: translateY(0);
+    animation: homeRevealIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .home-energy .reveal-stagger {
+    transform: translateY(18px);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .home-energy .reveal-stagger.is-visible {
+    transform: translateY(0);
+    animation: homeRevealIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .home-energy .section-enter {
+    transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Sharper homepage stagger rhythm (within 80–120ms band) so cards
+     feel sequenced rather than dumping in together. */
+  .home-energy .he-stagger > .reveal-stagger:nth-child(1) { transition-delay:   0ms !important; animation-delay:   0ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(2) { transition-delay: 130ms !important; animation-delay: 130ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(3) { transition-delay: 260ms !important; animation-delay: 260ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(4) { transition-delay: 390ms !important; animation-delay: 390ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(5) { transition-delay: 520ms !important; animation-delay: 520ms !important; }
+  .home-energy .he-stagger > .reveal-stagger:nth-child(6) { transition-delay: 650ms !important; animation-delay: 650ms !important; }
+
+  html.motion-visible-test .home-energy .reveal,
+  html.motion-visible-test .home-energy .reveal-stagger {
+    transform: translateY(24px);
+    transition-duration: 700ms;
+  }
+  html.motion-visible-test .home-energy .reveal.is-visible,
+  html.motion-visible-test .home-energy .reveal-stagger.is-visible {
+    animation: homeVisibleTestRevealIn 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  html.motion-visible-test .home-energy .he-stagger > .reveal-stagger:nth-child(2) { transition-delay: 160ms !important; animation-delay: 160ms !important; }
+  html.motion-visible-test .home-energy .he-stagger > .reveal-stagger:nth-child(3) { transition-delay: 320ms !important; animation-delay: 320ms !important; }
+  html.motion-visible-test .home-energy .he-stagger > .reveal-stagger:nth-child(4) { transition-delay: 480ms !important; animation-delay: 480ms !important; }
+  html.motion-visible-test .home-energy .he-stagger > .reveal-stagger:nth-child(5) { transition-delay: 640ms !important; animation-delay: 640ms !important; }
+  html.motion-visible-test .home-energy .he-stagger > .reveal-stagger:nth-child(6) { transition-delay: 800ms !important; animation-delay: 800ms !important; }
+
+  /* Disable everything for users who prefer reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    .home-energy .he-parallax,
+    .home-energy .he-parallax-counter {
+      transform: none !important;
+    }
+    .home-energy .he-sheen::after { display: none; }
+    .home-energy .he-glow,
+    .home-energy .he-card-lift,
+    .home-energy .he-seq > *,
+    .home-energy .he-image-rise img,
+    .home-energy .he-image-cinema,
+    .home-energy .he-image-cinema img,
+    .home-energy .he-tilt,
+    .home-energy .he-cta-shift,
+    .home-energy .he-eyebrow-bar::before,
+    .home-energy .he-section-rule::before,
+    .home-energy .he-num::after {
+      transition: none !important;
+      transform: none !important;
+      animation: none !important;
+      clip-path: none !important;
+    }
+    .home-energy .he-eyebrow-bar::before { width: 32px !important; }
+    .home-energy .he-section-rule::before { width: 112px !important; }
+    /* Homepage motion-tuning overrides also disabled — content
+       appears immediately, no transform, no transition. */
+    .home-energy .reveal,
+    .home-energy .reveal-stagger,
+    .home-energy .section-enter {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ─── Builder v6 — fluid flow animations ────────────────────── */
+@keyframes builderRevealUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes builderDashFlow {
+  to { stroke-dashoffset: -200; }
+}
+@keyframes builderMicroFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.builder-reveal { animation: builderRevealUp 380ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.builder-entry-line,
+.builder-predictive-line {
+  stroke-dasharray: 6 14;
+  animation: builderDashFlow 12s linear infinite;
+}
+.builder-microcopy { animation: builderMicroFade 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both; display: inline-block; }
+
+/* Step container slide+fade — keyed by step number to retrigger */
+@keyframes builderStepIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.builder-step-in { animation: builderStepIn 420ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* Card press — quick scale punch on selection before advance */
+@keyframes builderCardPress {
+  0%   { transform: translateY(-2px) scale(1); }
+  35%  { transform: translateY(-2px) scale(1.035); }
+  100% { transform: translateY(-2px) scale(1); }
+}
+.builder-card-press { animation: builderCardPress 320ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
+/* Live-feedback toast (top center, transient) */
+@keyframes builderToastIn {
+  from { opacity: 0; transform: translate(-50%, -8px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+@keyframes builderToastOut {
+  from { opacity: 1; transform: translate(-50%, 0); }
+  to   { opacity: 0; transform: translate(-50%, -6px); }
+}
+.builder-toast-in  { animation: builderToastIn 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.builder-toast-out { animation: builderToastOut 260ms ease-in both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-reveal,
+  .builder-microcopy,
+  .builder-step-in,
+  .builder-card-press,
+  .builder-toast-in,
+  .builder-toast-out { animation: none !important; }
+  .builder-entry-line,
+  .builder-predictive-line { animation: none !important; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FINAL POLISH LAYER — site-wide visual refinement.
+   Non-structural. No copy changes. Tightens:
+     - typography contrast (no weak grey, deeper headings)
+     - CTA visibility (clear primary, animated arrow)
+     - spacing rhythm (no tiny labels)
+     - subtle animation (staggered fade-up, gold line, lift)
+     - card hierarchy (clearer surface vs. card)
+     - mobile readability (min sizes, line-height)
+   Colours strictly from the 8 brand-board tokens.
+   ───────────────────────────────────────────────────────────── */
+@layer components {
+  /* Kill weak grey text site-wide. Any utility-driven muted text
+     that resolves to faded grays is normalised onto charcoal-soft
+     (#555) which clears 7:1 on ivory and never reads washed out.
+     Excludes interactive states (placeholder, disabled) so forms
+     keep their affordances. */
+  .text-muted-foreground,
+  .text-neutral-400,
+  .text-neutral-500,
+  .text-gray-400,
+  .text-gray-500,
+  .text-zinc-400,
+  .text-zinc-500,
+  .text-slate-400,
+  .text-slate-500 {
+    color: var(--charcoal-soft) !important;
+  }
+
+  /* Mobile: lift any sub-11px label up to 11.5px so micro-labels
+     never feel "tiny". Desktop unchanged. */
+  @media (max-width: 767px) {
+    .text-\[10px\],
+    .text-\[10\.5px\],
+    .text-\[11px\] {
+      font-size: 11.5px !important;
+      letter-spacing: 0.06em;
+    }
+  }
+
+  /* Body line-height tightening on small screens for readability. */
+  @media (max-width: 480px) {
+    p { line-height: 1.6; }
+  }
+
+  /* Stronger serif/display section headlines — Montserrat already
+     handles weight; this just deepens colour and balances tracking
+     for h2 specifically (the most-used section headline). */
+  section h2 {
+    color: var(--charcoal-deep);
+  }
+
+  /* Bold strategic words helper — strong inside headings always
+     resolves to charcoal-deep so emphasis pops over body weight. */
+  h1 strong, h2 strong, h3 strong {
+    color: var(--charcoal-deep);
+    font-weight: 700;
+  }
+
+  /* CTA arrow movement — any inline SVG / lucide icon with the
+     class `cta-arrow` slides 2px on hover of its parent button/link.
+     Subtle, premium, never aggressive. */
+  a:hover .cta-arrow,
+  button:hover .cta-arrow,
+  .group:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+  .cta-arrow {
+    transition: transform var(--transition-base);
+    will-change: transform;
+  }
+
+  /* Subtle card lift — opt-in helper. Existing cards using
+     hover:-translate-y still work; this is a gentler shared lift
+     for cards that don't yet have one. */
+  .card-lift {
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  /* Thin gold line animation — for section dividers / accents.
+     Add `gold-line-grow` to a 1px gold rule and it draws in on
+     entry (uses scaleX from left). Respects reduced-motion. */
+  .gold-line-grow {
+    transform-origin: left center;
+    animation: goldLineGrow 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes goldLineGrow {
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* Staggered fade-up — opt-in via `.stagger-fade > *`. Each direct
+     child fades up on entry with a 70ms stagger (max 8 items). */
+  .stagger-fade > * {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: staggerFadeUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .stagger-fade > *:nth-child(1) { animation-delay: 60ms; }
+  .stagger-fade > *:nth-child(2) { animation-delay: 130ms; }
+  .stagger-fade > *:nth-child(3) { animation-delay: 200ms; }
+  .stagger-fade > *:nth-child(4) { animation-delay: 270ms; }
+  .stagger-fade > *:nth-child(5) { animation-delay: 340ms; }
+  .stagger-fade > *:nth-child(6) { animation-delay: 410ms; }
+  .stagger-fade > *:nth-child(7) { animation-delay: 480ms; }
+  .stagger-fade > *:nth-child(8) { animation-delay: 550ms; }
+  @keyframes staggerFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Icon reveal — subtle scale-in for icons inside cards on hover. */
+  .icon-reveal {
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+  .group:hover .icon-reveal,
+  *:hover > .icon-reveal {
+    transform: scale(1.06);
+  }
+
+  /* Reduced motion — honour user preference. */
+  @media (prefers-reduced-motion: reduce) {
+    .stagger-fade > *,
+    .gold-line-grow,
+    .cta-arrow,
+    .card-lift,
+    .icon-reveal {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+}
+
+/* ── StudioLivePreview — homepage device animations ─────────────────
+   Extracted from the component's inline <style> tag so the CSS is
+   parsed once at startup instead of on every render. Scoped under
+   .studio-live to avoid leaking into other map devices. */
+@keyframes slv-pulse {
+  0%   { transform: scale(0.6); opacity: 0.5; }
+  70%  { transform: scale(2.4); opacity: 0; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+.slv-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: slv-pulse 2400ms cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* SVG pin focus ring — keyboard-only */
+.slv-pin { outline: none; cursor: pointer; }
+.slv-pin .slv-pin-focus {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+.slv-pin:focus-visible .slv-pin-focus,
+.slv-pin:hover .slv-pin-focus {
+  opacity: 1;
+}
+.slv-pin:focus-visible { outline: none; }
+
+/* Generic focusable chip / moment focus ring */
+.slv-focusable { outline: none; }
+.slv-focusable:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(46, 46, 46, 0.35);
+  border-radius: 9999px;
+}
+
+/* While the device is animating in, hint the compositor for the
+   route path stroke and revealing pin groups. */
+.studio-live[data-active="true"] svg path[style*="stroke-dashoffset"] {
+  will-change: stroke-dashoffset;
+}
+
+@media (max-width: 767.98px) {
+  html.scroll-debug-studio-static .studio-live *,
+  html.scroll-debug-studio-static .studio-live svg path,
+  html.scroll-debug-studio-static .studio-live svg g {
+    animation: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slv-pulse { animation: none !important; }
+  .studio-live *,
+  .studio-live svg path,
+  .studio-live svg g {
+    transition: none !important;
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   UNIFIED CTA PATTERN — homepage + builder
+   A single hover/movement language across every primary CTA so the
+   site feels coherent. NOT scoped under .home-energy on purpose: it's
+   meant to live on the Builder screens too. Reduced-motion safe.
+
+   Apply by adding `cta-unified` to any <button> / <a> / <Link>:
+     - 220ms cubic-bezier ease (matches editorial motion language)
+     - subtle -2px lift on hover/focus-visible
+     - soft gold rim (1px) appears on hover
+     - warmer teal-tinted shadow on hover
+     - visible focus ring keeps A11y ≥ 4.5:1
+   The class layers on top of existing tailwind colours/sizes — it
+   does not change typography, padding or fill colour.
+   ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .cta-unified {
+    transition:
+      transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 280ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      letter-spacing 280ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+  .cta-unified:hover,
+  .cta-unified:focus-visible {
+    transform: translateY(-2px);
+    box-shadow:
+      0 14px 32px -16px rgba(41, 91, 97, 0.5),
+      0 0 0 1px rgba(201, 169, 106, 0.4);
+  }
+  .cta-unified:active {
+    transform: translateY(0);
+    transition-duration: 120ms;
+  }
+  /* Arrow nudge — pairs with `<ArrowRight class="cta-unified-arrow">` or
+     any element matching `.cta-unified [data-arrow]`. Falls back to the
+     existing per-button group-hover rules so it never fights them. */
+  .cta-unified .cta-unified-arrow,
+  .cta-unified [data-arrow] {
+    transition: transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .cta-unified:hover .cta-unified-arrow,
+  .cta-unified:focus-visible .cta-unified-arrow,
+  .cta-unified:hover [data-arrow],
+  .cta-unified:focus-visible [data-arrow] {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-unified,
+    .cta-unified .cta-unified-arrow,
+    .cta-unified [data-arrow] {
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────
+   SECTION ENTRANCE — gradual, premium fade-in on scroll.
+
+   Wrapper class `.section-enter` opts a section into a soft chapter
+   fade-in. We deliberately keep this OPACITY-ONLY (no translateY) so
+   it cannot conflict with the inner `.reveal` / `.reveal-stagger`
+   elements, which already own the 10–12px lift. Two concurrent
+   transforms on parent + child looked like a "double-slide" on fast
+   mobile scrolls; opacity-only solves it cleanly.
+
+   Triggered by a dedicated IntersectionObserver in SiteLayout that
+   fires earlier than the global one (rootMargin -8%, threshold 0.02)
+   so tall sections in narrow mobile viewports begin fading in as soon
+   as their top edge appears, not when 14% is on screen.
+   ─────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .section-enter {
+    opacity: 0;
+    transition: opacity 420ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: opacity;
+  }
+  .section-enter.is-visible {
+    opacity: 1;
+    animation: siteSectionFadeIn 460ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .section-enter,
+    .section-enter.is-visible {
+      opacity: 1 !important;
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+
+/* =====================================================================
+   Hero journey overlay — animated SVG route + location pings layered
+   above the hero image. Communicates "your Portugal experience is
+   being shaped in real time". Calm, slow, premium. Fully behind the
+   dark gradient so headline contrast is unaffected.
+   ===================================================================== */
+
+.hero-journey-overlay {
+  /* Slightly stronger so the route reads through the dark gradient
+     without competing with the headline. Screen blend keeps gold
+     against the coastal image. */
+  opacity: 0.92;
+  mix-blend-mode: screen;
+}
+
+/* Route line — draws in over ~5.5s, then idles. The dasharray on the
+   element provides the dotted look; we animate stroke-dashoffset on a
+   pseudo-layer by using a long dash pattern via animation. */
+.hero-journey-route {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  opacity: 0;
+  animation:
+    heroJourneyDraw 5.5s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s forwards,
+    heroJourneyDashIdle 18s linear 6.1s infinite;
+}
+
+@keyframes heroJourneyDraw {
+  0% {
+    stroke-dashoffset: 1400;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes heroJourneyDashIdle {
+  /* Gentle dash drift after the draw, ~1 cycle per 18s. */
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -200; }
+}
+
+/* Studio highlight — soft glow that travels along the route on a
+   long, calm loop. Coordinates roughly trace the cubic path. */
+.hero-journey-studio {
+  opacity: 0;
+  animation:
+    heroJourneyStudioFade 1.2s ease-out 4.2s forwards,
+    heroJourneyStudioMove 14s cubic-bezier(0.45, 0, 0.55, 1) 4.2s infinite;
+}
+
+@keyframes heroJourneyStudioFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes heroJourneyStudioMove {
+  /* Coordinates trace the new upper-band path
+     M -20 220 C 180 160, 340 120, 520 180 S 820 320, 980 240 1180 120 1240 80 */
+  0%   { transform: translate(60px, 200px); }
+  25%  { transform: translate(420px, 130px); }
+  50%  { transform: translate(720px, 280px); }
+  75%  { transform: translate(960px, 240px); }
+  100% { transform: translate(1180px, 110px); }
+}
+
+/* Location pings — sequential fade-in, then a calm pulsing halo. */
+.hero-journey-ping {
+  opacity: 0;
+  animation: heroJourneyPingIn 0.9s ease-out forwards;
+}
+.hero-journey-ping-1 { animation-delay: 1.6s; }
+.hero-journey-ping-2 { animation-delay: 2.6s; }
+.hero-journey-ping-3 { animation-delay: 3.6s; }
+
+@keyframes heroJourneyPingIn {
+  0%   { opacity: 0; transform-origin: center; }
+  100% { opacity: 1; }
+}
+
+.hero-journey-ping-halo {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: heroJourneyHalo 4.2s ease-in-out infinite;
+}
+.hero-journey-ping-1 .hero-journey-ping-halo { animation-delay: 2.0s; }
+.hero-journey-ping-2 .hero-journey-ping-halo { animation-delay: 3.0s; }
+.hero-journey-ping-3 .hero-journey-ping-halo { animation-delay: 4.0s; }
+
+@keyframes heroJourneyHalo {
+  0%, 100% { transform: scale(0.9); opacity: 0.55; }
+  50%      { transform: scale(1.45); opacity: 1; }
+}
+
+/* Mobile — keep overlay visible (the brief asks for it to feel alive
+   on mobile first). Studio glow stays — single SVG circle, near-zero
+   paint cost. */
+@media (max-width: 640px) {
+  .hero-journey-overlay { opacity: 0.85; }
+}
+
+/* Reduced motion — show the route + pings statically, kill all motion. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-journey-route {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+    animation: none;
+  }
+  .hero-journey-studio { display: none; }
+  .hero-journey-ping {
+    opacity: 1;
+    animation: none;
+  }
+  .hero-journey-ping-halo {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* Narrative labels — soft Inter caps, tracked, gold-soft, with a thin
+   leader line. Two labels per slot fade in/out so the hero seems to
+   keep "discovering" choices. Positioned via inline left/top in the
+   component. */
+.hero-journey-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Sit above the SVG glow but still beneath the dark gradient on z[2]. */
+  z-index: 1;
+}
+
+.hero-journey-label {
+  position: absolute;
+  transform: translate(8px, -50%);
+  font-family: var(--font-sans, "Inter", system-ui, sans-serif);
+  font-size: 9.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--gold-soft);
+  white-space: nowrap;
+  text-shadow: 0 1px 6px rgba(15, 15, 15, 0.55);
+  opacity: 0;
+  /* Subtle leader dot before the word, matching ping color. */
+  padding-left: 10px;
+}
+.hero-journey-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.7;
+  transform: translateY(-50%);
+}
+
+@media (min-width: 768px) {
+  .hero-journey-label { font-size: 11px; letter-spacing: 0.26em; }
+  .hero-journey-label::before { width: 8px; }
+}
+
+/* Each label-pair shares a slot; labels alternate visibility on a
+   ~10s cycle, offset per slot so they don't all rotate in unison. */
+@keyframes heroJourneyLabelA {
+  0%   { opacity: 0; transform: translate(4px, -50%); }
+  8%   { opacity: 1; transform: translate(8px, -50%); }
+  45%  { opacity: 1; transform: translate(8px, -50%); }
+  55%  { opacity: 0; transform: translate(12px, -50%); }
+  100% { opacity: 0; transform: translate(4px, -50%); }
+}
+@keyframes heroJourneyLabelB {
+  0%, 50%  { opacity: 0; transform: translate(4px, -50%); }
+  58%      { opacity: 1; transform: translate(8px, -50%); }
+  92%      { opacity: 1; transform: translate(8px, -50%); }
+  100%     { opacity: 0; transform: translate(12px, -50%); }
+}
+
+.hero-journey-label-1a { animation: heroJourneyLabelA 10s ease-in-out 2.0s infinite; }
+.hero-journey-label-1b { animation: heroJourneyLabelB 10s ease-in-out 2.0s infinite; }
+.hero-journey-label-2a { animation: heroJourneyLabelA 10s ease-in-out 3.0s infinite; }
+.hero-journey-label-2b { animation: heroJourneyLabelB 10s ease-in-out 3.0s infinite; }
+.hero-journey-label-3a { animation: heroJourneyLabelA 10s ease-in-out 4.0s infinite; }
+.hero-journey-label-3b { animation: heroJourneyLabelB 10s ease-in-out 4.0s infinite; }
+
+/* Mobile — keep labels but reduce density: only show slots 1 and 3
+   (the corners) so the headline area stays uncluttered. Slot 2 sits
+   right behind the headline on narrow viewports. */
+@media (max-width: 640px) {
+  .hero-journey-label { font-size: 8.5px; letter-spacing: 0.2em; }
+  .hero-journey-label-2a,
+  .hero-journey-label-2b { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-journey-label { animation: none; opacity: 0.85; }
+  .hero-journey-label[class*="-b"] { display: none; }
+}
+
+/* Right-anchored variant — leader line + slide direction mirror so the
+   label "points" back toward its ping on the route. */
+.hero-journey-label-right {
+  transform: translate(-8px, -50%);
+  padding-left: 0;
+  padding-right: 10px;
+  text-align: right;
+}
+.hero-journey-label-right::before {
+  left: auto;
+  right: 0;
+}
+@keyframes heroJourneyLabelARight {
+  0%   { opacity: 0; transform: translate(-4px, -50%); }
+  8%   { opacity: 1; transform: translate(-8px, -50%); }
+  45%  { opacity: 1; transform: translate(-8px, -50%); }
+  55%  { opacity: 0; transform: translate(-12px, -50%); }
+  100% { opacity: 0; transform: translate(-4px, -50%); }
+}
+@keyframes heroJourneyLabelBRight {
+  0%, 50% { opacity: 0; transform: translate(-4px, -50%); }
+  58%     { opacity: 1; transform: translate(-8px, -50%); }
+  92%     { opacity: 1; transform: translate(-8px, -50%); }
+  100%    { opacity: 0; transform: translate(-12px, -50%); }
+}
+.hero-journey-label-3a.hero-journey-label-right { animation: heroJourneyLabelARight 10s ease-in-out 4.0s infinite; }
+.hero-journey-label-3b.hero-journey-label-right { animation: heroJourneyLabelBRight 10s ease-in-out 4.0s infinite; }
